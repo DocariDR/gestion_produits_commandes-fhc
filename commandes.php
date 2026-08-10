@@ -3,7 +3,22 @@ require_once 'auth.php';
 require_once 'config.php';
 
 requireLogin();
-?>
+
+ $errors = [];
+ $success = false;
+
+ $old = [
+    'contact'            => '',
+    'produit_id'         => '',
+    'quantite_commandee' => '',
+];
+
+// Liste des produits pour le <select>
+ $produits = $pdo->query('SELECT id, nom_produit, prix_unitaire, quantite_stock FROM produits ORDER BY nom_produit')->fetchAll();
+ $produitsById = [];
+foreach ($produits as $p) {
+    $produitsById[$p['id']] = $p;
+}?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
