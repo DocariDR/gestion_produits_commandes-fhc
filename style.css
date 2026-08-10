@@ -141,3 +141,9 @@ button:hover {
     text-align: center;
     margin-top: 6px;
 }
+.auth-switch {
+    text-align: center;
+    margin: 22px 0 0;
+    font-size: 0.9rem;
+    color: #566573;
+}
