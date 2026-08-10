@@ -98,6 +98,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors['general'] = "Une erreur est survenue lors de l'enregistrement de la commande.";
         }
     }
+    
+// Filtres (réservés à l'administrateur) 
+ $filtreMois       = trim($_GET['mois'] ?? '');
+ $filtreDateDebut  = trim($_GET['date_debut'] ?? '');
+ $filtreDateFin    = trim($_GET['date_fin'] ?? '');
+
+ $whereClauses = [];
+ $params = [];
+
+if (!isAdmin()) {
+    // Un utilisateur ne voit que ses propres commandes
+    $whereClauses[] = 'c.utilisateur_id = :utilisateur_id';
+    $params[':utilisateur_id'] = (int)$_SESSION['user_id'];
+} else {
+    if ($filtreMois !== '' && preg_match('/^\d{4}-\d{2}$/', $filtreMois)) {
+        $whereClauses[] = "DATE_FORMAT(c.date_commande, '%Y-%m') = :mois";
+        $params[':mois'] = $filtreMois;
+    } elseif ($filtreDateDebut !== '' && $filtreDateFin !== '') {
+        $whereClauses[] = 'DATE(c.date_commande) BETWEEN :date_debut AND :date_fin';
+        $params[':date_debut'] = $filtreDateDebut;
+        $params[':date_fin']   = $filtreDateFin;
+    }
+}
+
+ $sql = 'SELECT c.*, p.nom_produit, u.nom AS nom_utilisateur, u.prenom AS prenom_utilisateur, u.email AS email_utilisateur
+        FROM commandes c
+        JOIN produits p ON p.id = c.produit_id
+        JOIN utilisateurs u ON u.id = c.utilisateur_id';
+
+if (!empty($whereClauses)) {
+    $sql .= ' WHERE ' . implode(' AND ', $whereClauses);
+}
+
+ $sql .= ' ORDER BY c.id DESC';
+
+ $stmtCommandes = $pdo->prepare($sql);
+ $stmtCommandes->execute($params);
+ $commandes = $stmtCommandes->fetchAll();
 }
 ?>
 <!DOCTYPE html>
