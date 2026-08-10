@@ -10,3 +10,11 @@ function isLoggedIn(): bool
 {
     return isset($_SESSION['user_id']);
 }
+
+/**
+ * L'utilisateur connecté est-il administrateur ?
+ */
+function isAdmin(): bool
+{
+    return isLoggedIn() && ($_SESSION['role'] ?? '') === 'administrateur';
+}
