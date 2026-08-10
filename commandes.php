@@ -79,6 +79,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $pdo->commit();
             $success = true;
+
+            // Rafraîchir la liste des produits (stock mis à jour)
+            $produits = $pdo->query('SELECT id, nom_produit, prix_unitaire, quantite_stock FROM produits ORDER BY nom_produit')->fetchAll();
+            $produitsById = [];
+            
+            foreach ($produits as $p) {
+                $produitsById[$p['id']] = $p;
+            }
+
+            $old = [
+                'contact'            => '',
+                'produit_id'         => '',
+                'quantite_commandee' => '',
+            ];
         } catch (Exception $e) {
             $pdo->rollBack();
             $errors['general'] = "Une erreur est survenue lors de l'enregistrement de la commande.";
