@@ -34,6 +34,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!ctype_digit($contact)) {
         $errors['contact'] = 'Le contact ne doit contenir que des chiffres.';
     }
+
+    $produitSelectionne = null;
+    if ($produit_id === '' || !isset($produitsById[$produit_id])) {
+        $errors['produit_id'] = 'Veuillez sélectionner un produit valide.';
+    } else {
+        $produitSelectionne = $produitsById[$produit_id];
+    }
 }
 ?>
 <!DOCTYPE html>
