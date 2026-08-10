@@ -17,6 +17,19 @@ if (isLoggedIn()) {
     'date_naissance' => '',
     'role'           => 'utilisateur',
 ];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $nom             = trim($_POST['nom'] ?? '');
+    $prenom          = trim($_POST['prenom'] ?? '');
+    $email           = trim($_POST['email'] ?? '');
+    $date_naissance  = trim($_POST['date_naissance'] ?? '');
+    $mot_de_passe    = (string)($_POST['mot_de_passe'] ?? '');
+    $confirmation    = (string)($_POST['confirmation'] ?? '');
+    $role            = trim($_POST['role'] ?? '');
+
+    $old = compact('nom', 'prenom', 'email', 'date_naissance', 'role');
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
