@@ -50,3 +50,8 @@ input, select {
     font-size: 0.95rem;
     background-color: #fff;
 }
+input:focus, select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
