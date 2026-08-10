@@ -125,3 +125,10 @@ button:hover {
     text-align: center;
     font-size: 0.92rem;
 }
+.auth-card .form-grid {
+    grid-template-columns: 1fr 1fr;
+}
+
+.auth-card .form-grid.form-grid-single {
+    grid-template-columns: 1fr;
+}
