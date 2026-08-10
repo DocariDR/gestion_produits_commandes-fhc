@@ -1,0 +1,185 @@
+<?php
+require_once 'auth.php';
+require_once 'config.php';
+
+requireAdmin();
+
+ $errors = [];
+ $success = false;
+
+// Valeurs conservées en cas d'erreur (pour ne pas vider le formulaire)
+ $old = [
+    'nom_produit'     => '',
+    'quantite_stock'  => '',
+    'prix_unitaire'   => '',
+    'nom_fournisseur' => '',
+];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $nom_produit     = trim($_POST['nom_produit'] ?? '');
+    $quantite_stock  = trim($_POST['quantite_stock'] ?? '');
+    $prix_unitaire   = trim($_POST['prix_unitaire'] ?? '');
+    $nom_fournisseur = trim($_POST['nom_fournisseur'] ?? '');
+
+    $old = compact('nom_produit', 'quantite_stock', 'prix_unitaire', 'nom_fournisseur');
+
+    // Validation
+    if ($nom_produit === '') {
+        $errors['nom_produit'] = 'Le nom du produit est obligatoire.';
+    }
+
+    if ($quantite_stock === '') {
+        $errors['quantite_stock'] = 'La quantité en stock est obligatoire.';
+    } elseif (!ctype_digit($quantite_stock) || (int)$quantite_stock < 0) {
+        $errors['quantite_stock'] = 'La quantité doit être un nombre entier positif.';
+    }
+
+    if ($prix_unitaire === '') {
+        $errors['prix_unitaire'] = 'Le prix unitaire est obligatoire.';
+    } elseif (!is_numeric($prix_unitaire) || (float)$prix_unitaire <= 0) {
+        $errors['prix_unitaire'] = 'Le prix doit être un nombre décimal positif.';
+    }
+
+    if ($nom_fournisseur === '') {
+        $errors['nom_fournisseur'] = 'Le nom du fournisseur est obligatoire.';
+    }
+
+    // Insertion si aucune erreur
+    if (empty($errors)) {
+        $stmt = $pdo->prepare(
+            'INSERT INTO produits (nom_produit, quantite_stock, prix_unitaire, nom_fournisseur)
+             VALUES (:nom_produit, :quantite_stock, :prix_unitaire, :nom_fournisseur)'
+        );
+        $stmt->execute([
+            ':nom_produit'     => $nom_produit,
+            ':quantite_stock'  => (int)$quantite_stock,
+            ':prix_unitaire'   => (float)$prix_unitaire,
+            ':nom_fournisseur' => $nom_fournisseur,
+        ]);
+
+        $success = true;
+        // On réinitialise le formulaire après succès
+        $old = ['nom_produit' => '', 'quantite_stock' => '', 'prix_unitaire' => '', 'nom_fournisseur' => ''];
+    }
+}
+
+// Récupération de la liste des produits
+ $produits = $pdo->query('SELECT * FROM produits ORDER BY id DESC')->fetchAll();
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion du stock de produits</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Gestion de Produits et Commandes</h1>
+    <nav>
+        <a href="produits.php" class="active">Produits</a>
+        <a href="commandes.php">Commandes</a>
+    </nav>
+    <div class="user-info">
+        <span>Bonjour, <?= htmlspecialchars($_SESSION['prenom']) ?> <span class="role-badge">Administrateur</span></span>
+        <a href="deconnexion.php" class="logout-link">Déconnexion</a>
+    </div>
+</header>
+
+<main>
+    <p class="intro">
+        Cette page permet d'enregistrer les nouveaux produits en stock et de consulter
+        la liste complète des produits déjà enregistrés.
+    </p>
+
+    <div class="card">
+        <h2>Gestion du stock de produits</h2>
+
+        <?php if ($success): ?>
+            <div class="alert alert-success">Le produit a été enregistré avec succès !</div>
+        <?php endif; ?>
+
+        <?php if (!empty($errors)): ?>
+            <div class="alert alert-error">Merci de corriger les champs indiqués ci-dessous.</div>
+        <?php endif; ?>
+
+        <form method="POST" action="produits.php" novalidate>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="nom_produit">Nom du produit</label>
+                    <input type="text" id="nom_produit" name="nom_produit"
+                           value="<?= htmlspecialchars($old['nom_produit']) ?>">
+                    <?php if (isset($errors['nom_produit'])): ?>
+                        <span class="error-msg"><?= $errors['nom_produit'] ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <div class="form-group">
+                    <label for="nom_fournisseur">Nom du fournisseur</label>
+                    <input type="text" id="nom_fournisseur" name="nom_fournisseur"
+                           value="<?= htmlspecialchars($old['nom_fournisseur']) ?>">
+                    <?php if (isset($errors['nom_fournisseur'])): ?>
+                        <span class="error-msg"><?= $errors['nom_fournisseur'] ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantite_stock">Quantité en stock</label>
+                    <input type="number" id="quantite_stock" name="quantite_stock" min="0" step="1"
+                           value="<?= htmlspecialchars($old['quantite_stock']) ?>">
+                    <?php if (isset($errors['quantite_stock'])): ?>
+                        <span class="error-msg"><?= $errors['quantite_stock'] ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <div class="form-group">
+                    <label for="prix_unitaire">Prix unitaire (F CFA)</label>
+                    <input type="number" id="prix_unitaire" name="prix_unitaire" min="0" step="0.01"
+                           value="<?= htmlspecialchars($old['prix_unitaire']) ?>">
+                    <?php if (isset($errors['prix_unitaire'])): ?>
+                        <span class="error-msg"><?= $errors['prix_unitaire'] ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <button type="submit">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Produits enregistrés</h2>
+
+        <?php if (count($produits) === 0): ?>
+            <p class="empty-state">Aucun produit enregistré pour le moment.</p>
+        <?php else: ?>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom du produit</th>
+                        <th>Quantité en stock</th>
+                        <th>Prix unitaire</th>
+                        <th>Fournisseur</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($produits as $p): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($p['nom_produit']) ?></td>
+                            <td><?= (int)$p['quantite_stock'] ?></td>
+                            <td><?= number_format((float)$p['prix_unitaire'], 0, ',', ' ') ?> F CFA</td>
+                            <td><?= htmlspecialchars($p['nom_fournisseur']) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+    </div>
+</main>
+
+</body>
+</html>
