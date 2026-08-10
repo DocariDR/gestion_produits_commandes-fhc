@@ -103,3 +103,7 @@ button:hover {
     background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
     padding: 30px 16px;
 }
+.auth-wrapper {
+    width: 100%;
+    max-width: 480px;
+}
