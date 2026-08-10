@@ -29,6 +29,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $role            = trim($_POST['role'] ?? '');
 
     $old = compact('nom', 'prenom', 'email', 'date_naissance', 'role');
+
+    // Validation
+    if ($nom === '') {
+        $errors['nom'] = 'Le nom est obligatoire.';
+    }
+
+    if ($prenom === '') {
+        $errors['prenom'] = 'Le prénom est obligatoire.';
+    }
 }
 ?>
 <!DOCTYPE html>
