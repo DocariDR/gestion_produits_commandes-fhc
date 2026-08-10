@@ -98,6 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $errors['general'] = "Une erreur est survenue lors de l'enregistrement de la commande.";
         }
     }
+}
     
 // Filtres (réservés à l'administrateur) 
  $filtreMois       = trim($_GET['mois'] ?? '');
@@ -131,11 +132,15 @@ if (!empty($whereClauses)) {
     $sql .= ' WHERE ' . implode(' AND ', $whereClauses);
 }
 
- $sql .= ' ORDER BY c.id DESC';
+$sql .= ' ORDER BY c.id DESC';
 
- $stmtCommandes = $pdo->prepare($sql);
- $stmtCommandes->execute($params);
- $commandes = $stmtCommandes->fetchAll();
+$stmtCommandes = $pdo->prepare($sql);
+$stmtCommandes->execute($params);
+$commandes = $stmtCommandes->fetchAll();
+
+$totalCumule = 0;
+foreach ($commandes as $c) {
+    $totalCumule += (float)$c['montant_total'];
 }
 ?>
 <!DOCTYPE html>
