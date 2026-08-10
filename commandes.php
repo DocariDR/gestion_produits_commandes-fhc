@@ -150,6 +150,15 @@ if (isAdmin()) {
         "SELECT DISTINCT DATE_FORMAT(date_commande, '%Y-%m') AS mois FROM commandes ORDER BY mois DESC"
     )->fetchAll(PDO::FETCH_COLUMN);
 }
+
+// Données produits envoyées au JS pour le calcul dynamique du prix
+ $produitsJson = json_encode(array_map(function ($p) {
+    return [
+        'id'    => (int)$p['id'],
+        'prix'  => (float)$p['prix_unitaire'],
+        'stock' => (int)$p['quantite_stock'],
+    ];
+}, $produits));
 ?>
 <!DOCTYPE html>
 <html lang="fr">
