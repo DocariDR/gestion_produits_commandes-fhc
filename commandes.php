@@ -138,9 +138,17 @@ $stmtCommandes = $pdo->prepare($sql);
 $stmtCommandes->execute($params);
 $commandes = $stmtCommandes->fetchAll();
 
-$totalCumule = 0;
+ $totalCumule = 0;
 foreach ($commandes as $c) {
     $totalCumule += (float)$c['montant_total'];
+}
+
+// Liste des mois disponibles pour le filtre admin
+ $moisDisponibles = [];
+if (isAdmin()) {
+    $moisDisponibles = $pdo->query(
+        "SELECT DISTINCT DATE_FORMAT(date_commande, '%Y-%m') AS mois FROM commandes ORDER BY mois DESC"
+    )->fetchAll(PDO::FETCH_COLUMN);
 }
 ?>
 <!DOCTYPE html>
