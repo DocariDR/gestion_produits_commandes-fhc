@@ -29,3 +29,16 @@ function requireLogin(): void
         exit;
     }
 }
+
+/**
+ * Bloque l'accès à la page si l'utilisateur n'est pas administrateur.
+ * (implique requireLogin)
+ */
+function requireAdmin(): void
+{
+    requireLogin();
+    if (!isAdmin()) {
+        header('Location: commandes.php');
+        exit;
+    }
+}
