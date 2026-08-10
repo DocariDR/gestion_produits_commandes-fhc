@@ -2,3 +2,11 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+
+/**
+ * L'utilisateur a-t-il une session active ?
+ */
+function isLoggedIn(): bool
+{
+    return isset($_SESSION['user_id']);
+}
