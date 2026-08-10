@@ -107,3 +107,9 @@ button:hover {
     width: 100%;
     max-width: 480px;
 }
+.auth-card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    padding: 38px 34px;
+}
