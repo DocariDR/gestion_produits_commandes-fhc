@@ -67,6 +67,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':quantite_commandee' => (int)$quantite_commandee,
                 ':montant_total'      => $montant_total
             ]);
+
+            // décrémenter le stock du produit
+            $stmtStock = $pdo->prepare(
+                'UPDATE produits SET quantite_stock = quantite_stock - :qte WHERE id = :id'
+            );
+            $stmtStock->execute([
+                ':qte' => (int)$quantite_commandee,
+                ':id'  => (int)$produit_id,
+            ]);
+
+            $pdo->commit();
+            $success = true;
         } catch (Exception $e) {
             $pdo->rollBack();
             $errors['general'] = "Une erreur est survenue lors de l'enregistrement de la commande.";
