@@ -30,12 +30,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body class="auth-body">
 
-    <div class="auth-wrapper">
-        <div class="auth-card">
-            <h1 class="auth-title">Connexion</h1>
-            <p class="auth-subtitle">Accédez à votre espace pour gérer vos commandes.</p>
-        </div>
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1 class="auth-title">Connexion</h1>
+        <p class="auth-subtitle">Accédez à votre espace pour gérer vos commandes.</p>
+
+        <?php if ($inscriptionOk): ?>
+            <div class="alert alert-success">Votre compte a été créé avec succès. Vous pouvez vous connecter.</div>
+        <?php endif; ?>
+
+        <?php if (isset($errors['general'])): ?>
+            <div class="alert alert-error"><?= htmlspecialchars($errors['general']) ?></div>
+        <?php endif; ?>
+
+        <form method="POST" action="connexion.php" novalidate>
+            <div class="form-grid form-grid-single">
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" value="<?= htmlspecialchars($old['email']) ?>">
+                    <?php if (isset($errors['email'])): ?>
+                        <span class="error-msg"><?= $errors['email'] ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <div class="form-group">
+                    <label for="mot_de_passe">Mot de passe</label>
+                    <input type="password" id="mot_de_passe" name="mot_de_passe">
+                    <?php if (isset($errors['mot_de_passe'])): ?>
+                        <span class="error-msg"><?= $errors['mot_de_passe'] ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <button type="submit">Se connecter</button>
+            </div>
+        </form>
+
+        <p class="auth-switch">Pas encore de compte ? <a href="inscription.php">S'inscrire</a></p>
     </div>
+</div>
 
 </body>
 </html>
