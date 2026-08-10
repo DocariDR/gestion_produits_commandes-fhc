@@ -24,3 +24,14 @@ header h1 {
     font-size: 1.6rem;
     flex-basis: 100%;
 }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
