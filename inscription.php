@@ -7,6 +7,16 @@ if (isLoggedIn()) {
     header('Location: ' . (isAdmin() ? 'produits.php' : 'commandes.php'));
     exit;
 }
+
+ $errors = [];
+
+ $old = [
+    'nom'            => '',
+    'prenom'         => '',
+    'email'          => '',
+    'date_naissance' => '',
+    'role'           => 'utilisateur',
+];
 ?>
 <!DOCTYPE html>
 <html lang="fr">
