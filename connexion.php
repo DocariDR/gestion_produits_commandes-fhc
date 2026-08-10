@@ -26,6 +26,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($mot_de_passe === '') {
         $errors['mot_de_passe'] = 'Le mot de passe est obligatoire.';
     }
+
+    if (empty($errors)) {
+        $stmt = $pdo->prepare('SELECT * FROM utilisateurs WHERE email = :email');
+        $stmt->execute([':email' => $email]);
+        $utilisateur = $stmt->fetch();
+
+        if (!$utilisateur || !password_verify($mot_de_passe, $utilisateur['mot_de_passe'])) {
+            $errors['general'] = 'Email ou mot de passe incorrect.';
+        }
+    }
 }
 ?>
 <!DOCTYPE html>
