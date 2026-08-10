@@ -38,6 +38,69 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($prenom === '') {
         $errors['prenom'] = 'Le prénom est obligatoire.';
     }
+
+    if ($email === '') {
+        $errors['email'] = "L'email est obligatoire.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors['email'] = "Le format de l'email est invalide.";
+    }
+
+    if ($date_naissance === '') {
+        $errors['date_naissance'] = 'La date de naissance est obligatoire.';
+    } else {
+        $d = DateTime::createFromFormat('Y-m-d', $date_naissance);
+        if (!$d || $d->format('Y-m-d') !== $date_naissance) {
+            $errors['date_naissance'] = 'La date de naissance est invalide.';
+        } elseif ($d > new DateTime()) {
+            $errors['date_naissance'] = 'La date de naissance ne peut pas être dans le futur.';
+        }
+    }
+
+    if ($mot_de_passe === '') {
+        $errors['mot_de_passe'] = 'Le mot de passe est obligatoire.';
+    } elseif (strlen($mot_de_passe) < 6) {
+        $errors['mot_de_passe'] = 'Le mot de passe doit contenir au moins 6 caractères.';
+    }
+
+    if ($confirmation === '') {
+        $errors['confirmation'] = 'La confirmation du mot de passe est obligatoire.';
+    } elseif ($mot_de_passe !== '' && $confirmation !== $mot_de_passe) {
+        $errors['confirmation'] = 'Les mots de passe ne correspondent pas.';
+    }
+
+    if (!in_array($role, ['utilisateur', 'administrateur'], true)) {
+        $errors['role'] = 'Veuillez sélectionner un rôle valide.';
+    }
+
+    // Vérifier l'unicité de l'email seulement si le format est déjà valide
+    if (!isset($errors['email'])) {
+        $stmt = $pdo->prepare('SELECT id FROM utilisateurs WHERE email = :email');
+        $stmt->execute([':email' => $email]);
+        if ($stmt->fetch()) {
+            $errors['email'] = 'Un compte existe déjà avec cet email.';
+        }
+    }
+
+    // Insertion
+    if (empty($errors)) {
+        $hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
+
+        $stmt = $pdo->prepare(
+            'INSERT INTO utilisateurs (nom, prenom, email, date_naissance, mot_de_passe, role)
+             VALUES (:nom, :prenom, :email, :date_naissance, :mot_de_passe, :role)'
+        );
+        $stmt->execute([
+            ':nom'            => $nom,
+            ':prenom'         => $prenom,
+            ':email'          => $email,
+            ':date_naissance' => $date_naissance,
+            ':mot_de_passe'   => $hash,
+            ':role'           => $role,
+        ]);
+
+        header('Location: connexion.php?inscription=1');
+        exit;
+    }
 }
 ?>
 <!DOCTYPE html>
