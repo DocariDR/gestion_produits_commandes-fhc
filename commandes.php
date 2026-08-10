@@ -1,0 +1,194 @@
+<?php
+require_once 'auth.php';
+require_once 'config.php';
+
+requireLogin();
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion des commandes</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Gestion de Produits et Commandes</h1>
+    <nav>
+        <?php if (isAdmin()): ?>
+            <a href="produits.php">Produits</a>
+        <?php endif; ?>
+        <a href="commandes.php" class="active">Commandes</a>
+    </nav>
+    <div class="user-info">
+        <span>Bonjour, <?= htmlspecialchars($_SESSION['prenom']) ?>
+            <span class="role-badge"><?= isAdmin() ? 'Administrateur' : 'Utilisateur' ?></span>
+        </span>
+        <a href="deconnexion.php" class="logout-link">Déconnexion</a>
+    </div>
+</header>
+
+<main>
+    <!-- <p class="intro">
+        Passez une nouvelle commande pour un client. Le prix total se calcule
+        automatiquement en fonction du produit et de la quantité choisis.
+    </p> -->
+
+    <div class="card">
+        <h2><?= isAdmin() ? 'Toutes les commandes' : 'Mes commandes' ?></h2>
+
+        <?php if (isAdmin()): ?>
+            <form method="GET" action="commandes.php" class="filter-bar">
+                <div class="form-group">
+                    <label for="mois">Filtrer par mois</label>
+                    <select id="mois" name="mois" onchange="this.form.date_debut.value='';this.form.date_fin.value='';this.form.submit()">
+                        <option value="">Tous les mois</option>
+                        <?php foreach ($moisDisponibles as $m): ?>
+                            <option value="<?= htmlspecialchars($m) ?>" <?= $filtreMois === $m ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($m) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="date_debut">Du</label>
+                    <input type="date" id="date_debut" name="date_debut" value="<?= htmlspecialchars($filtreDateDebut) ?>">
+                </div>
+                <div class="form-group">
+                    <label for="date_fin">Au</label>
+                    <input type="date" id="date_fin" name="date_fin" value="<?= htmlspecialchars($filtreDateFin) ?>">
+                </div>
+                <button type="submit" class="btn-filter">Filtrer</button>
+                <?php if ($filtreMois !== '' || $filtreDateDebut !== '' || $filtreDateFin !== ''): ?>
+                    <a href="commandes.php" class="btn-reset">Réinitialiser</a>
+                <?php endif; ?>
+            </form>
+        <?php endif; ?>
+
+        <?php if (count($commandes) === 0): ?>
+            <p class="empty-state">Aucune commande enregistrée pour le moment.</p>
+        <?php else: ?>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <?php if (isAdmin()): ?>
+                            <th>Client</th>
+                        <?php endif; ?>
+                        <th>Produit commandé</th>
+                        <th>Quantité</th>
+                        <th>Montant</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($commandes as $c): ?>
+                        <tr>
+                            <td><?= htmlspecialchars(date('d/m/Y', strtotime($c['date_commande']))) ?></td>
+                            <?php if (isAdmin()): ?>
+                                <td>
+                                    <?= htmlspecialchars($c['prenom_utilisateur'] . ' ' . $c['nom_utilisateur']) ?>
+                                    <br><span class="client-email"><?= htmlspecialchars($c['email_utilisateur']) ?></span>
+                                </td>
+                            <?php endif; ?>
+                            <td><?= htmlspecialchars($c['nom_produit']) ?></td>
+                            <td><?= (int)$c['quantite_commandee'] ?></td>
+                            <td><?= number_format((float)$c['montant_total'], 2, ',', ' ') ?> F CFA</td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="<?= isAdmin() ? '4' : '3' ?>">Total cumulé</td>
+                        <td><?= number_format($totalCumule, 2, ',', ' ') ?> F CFA</td>
+                    </tr>
+                </tfoot>
+            </table>
+        <?php endif; ?>
+    </div>
+
+    <div class="card">
+        <h2>Enregistrement d'une commande</h2>
+
+        <?php if (isset($errors['general'])): ?>
+            <div class="alert alert-error"><?= $errors['general'] ?></div>
+        <?php elseif (!empty($errors)): ?>
+            <div class="alert alert-error">Merci de corriger les champs indiqués ci-dessous.</div>
+        <?php endif; ?>
+
+        <?php if (count($produits) === 0): ?>
+            <div class="alert alert-error">
+                Aucun produit disponible.
+                <?php if (isAdmin()): ?>
+                    Veuillez d'abord enregistrer des produits dans la <a href="produits.php">page Produits</a>.
+                <?php else: ?>
+                    Merci de revenir plus tard.
+                <?php endif; ?>
+            </div>
+        <?php else: ?>
+
+        <form method="POST" action="commandes.php" id="formCommande" novalidate>
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="contact">Contact (numérique uniquement) *</label>
+                    <input type="text" id="contact" name="contact" inputmode="numeric"
+                           value="<?= htmlspecialchars($old['contact']) ?>">
+                    <?php if (isset($errors['contact'])): ?>
+                        <span class="error-msg"><?= $errors['contact'] ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <div class="form-group">
+                    <label for="produit_id">Produit *</label>
+                    <select id="produit_id" name="produit_id">
+                        <option value="">Sélectionnez un produit</option>
+                        <?php foreach ($produits as $p): ?>
+                            <option value="<?= (int)$p['id'] ?>"
+                                <?= ((string)$old['produit_id'] === (string)$p['id']) ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($p['nom_produit']) ?>
+                                (<?= 'PU: ' . number_format((float)$p['prix_unitaire'], 0, ',', ' ') ?> F CFA & stock: <?= (int)$p['quantite_stock'] ?>)
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <?php if (isset($errors['produit_id'])): ?>
+                        <span class="error-msg"><?= $errors['produit_id'] ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantite_commandee">Quantité à commander</label>
+                    <input type="number" id="quantite_commandee" name="quantite_commandee" min="1" step="1"
+                           value="<?= htmlspecialchars($old['quantite_commandee']) ?>">
+                    <?php if (isset($errors['quantite_commandee'])): ?>
+                        <span class="error-msg"><?= $errors['quantite_commandee'] ?></span>
+                    <?php endif; ?>
+                </div>
+
+                <div class="price-preview" id="pricePreview">
+                    Prix total estimé : <span id="priceValue">0 F CFA</span>
+                </div>
+
+                <button type="submit">Commander</button>
+            </div>
+        </form>
+        <?php endif; ?>
+    </div>
+</main>
+
+<!-- Modale de confirmation -->
+<div class="modal-overlay <?= $success ? 'show' : '' ?>" id="modalConfirmation">
+    <div class="modal-box">
+        <div class="icon">&#10003;</div>
+        <p>Votre commande a été enregistrée avec succès !</p>
+        <button onclick="document.getElementById('modalConfirmation').classList.remove('show')">Fermer</button>
+    </div>
+</div>
+<script>
+    // Données produits transmises par PHP pour le calcul dynamique
+    const produits = <?= $produitsJson ?: '[]' ?>;
+</script>
+</body>
+</html>
