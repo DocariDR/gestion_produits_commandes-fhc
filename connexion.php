@@ -34,6 +34,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (!$utilisateur || !password_verify($mot_de_passe, $utilisateur['mot_de_passe'])) {
             $errors['general'] = 'Email ou mot de passe incorrect.';
+        } else {
+            // Régénérer l'ID de session pour éviter la fixation de session
+            session_regenerate_id(true);
+
+            $_SESSION['user_id'] = $utilisateur['id'];
+            $_SESSION['nom']     = $utilisateur['nom'];
+            $_SESSION['prenom']  = $utilisateur['prenom'];
+            $_SESSION['email']   = $utilisateur['email'];
+            $_SESSION['role']    = $utilisateur['role'];
+
+            header('Location: ' . ($utilisateur['role'] === 'administrateur' ? 'produits.php' : 'commandes.php'));
+            exit;
         }
     }
 }
