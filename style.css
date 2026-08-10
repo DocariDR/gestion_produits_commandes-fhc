@@ -135,3 +135,9 @@ button:hover {
 .auth-card .form-group.full {
     grid-column: 1 / -1;
 }
+.auth-card button {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    text-align: center;
+    margin-top: 6px;
+}
