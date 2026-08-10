@@ -66,3 +66,8 @@ input:focus, select:focus {
     margin-bottom: 20px;
     font-size: 0.92rem;
 }
+.alert-error {
+    background-color: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5c6cb;
+}
