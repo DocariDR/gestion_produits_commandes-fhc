@@ -49,6 +49,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($produitSelectionne !== null && (int)$quantite_commandee > (int)$produitSelectionne['quantite_stock']) {
         $errors['quantite_commandee'] = 'La quantité demandée dépasse le stock disponible (' . $produitSelectionne['quantite_stock'] . ').';
     }
+
+    // Insertion si aucune erreur 
+    if (empty($errors)) {
+        $montant_total = (float)$produitSelectionne['prix_unitaire'] * (int)$quantite_commandee;
+
+        $pdo->beginTransaction();
+        try {
+            $stmt = $pdo->prepare(
+                'INSERT INTO commandes (utilisateur_id, contact, produit_id, quantite_commandee, montant_total)
+                 VALUES (:utilisateur_id, :contact, :produit_id, :quantite_commandee, :montant_total)'
+            );
+            $stmt->execute([
+                ':utilisateur_id'     => (int)$_SESSION['user_id'],
+                ':contact'            => $contact,
+                ':produit_id'         => (int)$produit_id,
+                ':quantite_commandee' => (int)$quantite_commandee,
+                ':montant_total'      => $montant_total
+            ]);
+        } catch (Exception $e) {
+            $pdo->rollBack();
+            $errors['general'] = "Une erreur est survenue lors de l'enregistrement de la commande.";
+        }
+    }
 }
 ?>
 <!DOCTYPE html>
