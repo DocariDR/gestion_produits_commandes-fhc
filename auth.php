@@ -18,3 +18,14 @@ function isAdmin(): bool
 {
     return isLoggedIn() && ($_SESSION['role'] ?? '') === 'administrateur';
 }
+
+/**
+ * Bloque l'accès à la page si l'utilisateur n'est pas connecté.
+ */
+function requireLogin(): void
+{
+    if (!isLoggedIn()) {
+        header('Location: connexion.php');
+        exit;
+    }
+}
