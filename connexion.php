@@ -7,6 +7,18 @@ if (isLoggedIn()) {
     header('Location: ' . (isAdmin() ? 'produits.php' : 'commandes.php'));
     exit;
 }
+
+ $errors = [];
+ $old = ['email' => ''];
+ $inscriptionOk = isset($_GET['inscription']);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $email        = trim($_POST['email'] ?? '');
+    $mot_de_passe = (string)($_POST['mot_de_passe'] ?? '');
+
+    $old = compact('email');
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
