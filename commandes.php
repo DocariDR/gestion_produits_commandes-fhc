@@ -41,6 +41,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $produitSelectionne = $produitsById[$produit_id];
     }
+
+    if ($quantite_commandee === '') {
+        $errors['quantite_commandee'] = 'La quantité est obligatoire.';
+    } elseif (!ctype_digit($quantite_commandee) || (int)$quantite_commandee <= 0) {
+        $errors['quantite_commandee'] = 'La quantité doit être un nombre entier positif.';
+    } elseif ($produitSelectionne !== null && (int)$quantite_commandee > (int)$produitSelectionne['quantite_stock']) {
+        $errors['quantite_commandee'] = 'La quantité demandée dépasse le stock disponible (' . $produitSelectionne['quantite_stock'] . ').';
+    }
 }
 ?>
 <!DOCTYPE html>
