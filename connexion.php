@@ -18,6 +18,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $mot_de_passe = (string)($_POST['mot_de_passe'] ?? '');
 
     $old = compact('email');
+
+    if ($email === '') {
+        $errors['email'] = "L'email est obligatoire.";
+    }
+
+    if ($mot_de_passe === '') {
+        $errors['mot_de_passe'] = 'Le mot de passe est obligatoire.';
+    }
 }
 ?>
 <!DOCTYPE html>
