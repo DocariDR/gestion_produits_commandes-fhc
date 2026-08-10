@@ -1,6 +1,12 @@
 <?php
 require_once 'auth.php';
 require_once 'config.php';
+
+// Si déjà connecté, on redirige directement
+if (isLoggedIn()) {
+    header('Location: ' . (isAdmin() ? 'produits.php' : 'commandes.php'));
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -12,12 +18,12 @@ require_once 'config.php';
 </head>
 <body class="auth-body">
 
-<div class="auth-wrapper">
-    <div class="auth-card">
-        <h1 class="auth-title">Connexion</h1>
-        <p class="auth-subtitle">Accédez à votre espace pour gérer vos commandes.</p>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h1 class="auth-title">Connexion</h1>
+            <p class="auth-subtitle">Accédez à votre espace pour gérer vos commandes.</p>
+        </div>
     </div>
-</div>
 
 </body>
 </html>
