@@ -93,3 +93,13 @@ button {
 button:hover {
     background-color: #2980b9;
 }
+
+/* Pages d'authentification (connexion / inscription)            */
+.auth-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    padding: 30px 16px;
+}
