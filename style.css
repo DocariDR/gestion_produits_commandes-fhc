@@ -19,3 +19,8 @@ header {
     justify-content: space-between;
     gap: 12px;
 }
+header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    flex-basis: 100%;
+}
