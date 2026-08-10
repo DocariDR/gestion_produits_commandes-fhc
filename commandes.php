@@ -27,6 +27,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $quantite_commandee  = trim($_POST['quantite_commandee'] ?? '');
 
     $old = compact('contact', 'produit_id', 'quantite_commandee');
+
+    // Validation 
+    if ($contact === '') {
+        $errors['contact'] = 'Le contact est obligatoire.';
+    } elseif (!ctype_digit($contact)) {
+        $errors['contact'] = 'Le contact ne doit contenir que des chiffres.';
+    }
 }
 ?>
 <!DOCTYPE html>
