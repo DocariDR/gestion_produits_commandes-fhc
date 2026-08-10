@@ -18,7 +18,17 @@ requireLogin();
  $produitsById = [];
 foreach ($produits as $p) {
     $produitsById[$p['id']] = $p;
-}?>
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $contact             = trim($_POST['contact'] ?? '');
+    $produit_id          = trim($_POST['produit_id'] ?? '');
+    $quantite_commandee  = trim($_POST['quantite_commandee'] ?? '');
+
+    $old = compact('contact', 'produit_id', 'quantite_commandee');
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
