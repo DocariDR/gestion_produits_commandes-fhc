@@ -132,3 +132,6 @@ button:hover {
 .auth-card .form-grid.form-grid-single {
     grid-template-columns: 1fr;
 }
+.auth-card .form-group.full {
+    grid-column: 1 / -1;
+}
