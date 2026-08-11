@@ -75,6 +75,11 @@ nav a.active {
 .logout-link:hover {
     background-color: rgba(255, 255, 255, 0.18);
 }
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px 40px;
+}
 
 .form-grid {
     display: grid;
