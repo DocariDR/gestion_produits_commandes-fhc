@@ -60,6 +60,21 @@ nav a.active {
     font-weight: 600;
     color: #ecf0f1;
 }
+.logout-link {
+    color: #ecf0f1;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: background-color 0.15s ease;
+}
+
+.logout-link:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
 
 .form-grid {
     display: grid;
