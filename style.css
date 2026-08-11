@@ -91,6 +91,13 @@ main {
     padding: 25px 30px;
     margin-bottom: 30px;
 }
+.card h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    color: #2c3e50;
+    border-bottom: 1px solid #e5e8ec;
+    padding-bottom: 10px;
+}
 
 .form-grid {
     display: grid;
