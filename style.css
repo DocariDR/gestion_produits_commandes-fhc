@@ -49,6 +49,17 @@ nav a.active {
     font-size: 0.9rem;
     color: #ecf0f1;
 }
+.role-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background-color: rgba(52, 152, 219, 0.25);
+    border: 1px solid #3498db;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #ecf0f1;
+}
 
 .form-grid {
     display: grid;
