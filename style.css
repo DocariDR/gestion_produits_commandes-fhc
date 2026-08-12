@@ -221,6 +221,9 @@ tfoot td {
     justify-content: center;
     z-index: 1000;
 }
+.modal-overlay.show {
+    display: flex;
+}
 
 /* Pages d'authentification (connexion / inscription)            */
 .auth-body {
