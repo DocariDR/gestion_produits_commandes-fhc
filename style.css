@@ -205,6 +205,11 @@ tfoot td {
     background-color: #eaf3fb;
     border-top: 2px solid #3498db;
 }
+.empty-state {
+    color: #7f8c8d;
+    font-style: italic;
+    padding: 10px 0;
+}
 
 /* Pages d'authentification (connexion / inscription)            */
 .auth-body {
