@@ -237,6 +237,11 @@ tfoot td {
     color: #27ae60;
     margin-bottom: 10px;
 }
+.modal-box p {
+    margin: 10px 0 20px;
+    font-size: 1rem;
+    color: #2c3e50;
+}
 
 /* Pages d'authentification (connexion / inscription)            */
 .auth-body {
