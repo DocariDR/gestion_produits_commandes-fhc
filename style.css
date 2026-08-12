@@ -188,6 +188,11 @@ thead {
     background-color: #34495e;
     color: #fff;
 }
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 0.92rem;
+}
 /* Pages d'authentification (connexion / inscription)            */
 .auth-body {
     min-height: 100vh;
