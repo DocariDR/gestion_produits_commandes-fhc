@@ -224,6 +224,14 @@ tfoot td {
 .modal-overlay.show {
     display: flex;
 }
+.modal-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 30px 35px;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
 
 /* Pages d'authentification (connexion / inscription)            */
 .auth-body {
