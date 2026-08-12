@@ -178,6 +178,16 @@ button:hover {
     background-color: #2980b9;
 }
 
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+thead {
+    background-color: #34495e;
+    color: #fff;
+}
 /* Pages d'authentification (connexion / inscription)            */
 .auth-body {
     min-height: 100vh;
