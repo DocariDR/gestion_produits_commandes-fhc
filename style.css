@@ -242,6 +242,10 @@ tfoot td {
     font-size: 1rem;
     color: #2c3e50;
 }
+.modal-box button {
+    grid-column: unset;
+    justify-self: center;
+}
 
 /* Pages d'authentification (connexion / inscription)            */
 .auth-body {
