@@ -193,6 +193,14 @@ th, td {
     text-align: left;
     font-size: 0.92rem;
 }
+tbody tr:nth-child(even) {
+    background-color: #f8f9fb;
+}
+
+tbody tr:hover {
+    background-color: #eef3f8;
+}
+
 /* Pages d'authentification (connexion / inscription)            */
 .auth-body {
     min-height: 100vh;
