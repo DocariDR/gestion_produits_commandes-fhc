@@ -22,3 +22,9 @@ function calculerPrix() {
     const total = produit.prix * quantite;
     priceValue.textContent = formatMoney(total);
 }
+
+if (selectProduit && inputQuantite) {
+    selectProduit.addEventListener('change', calculerPrix);
+    inputQuantite.addEventListener('input', calculerPrix);
+    calculerPrix();
+}
