@@ -200,6 +200,11 @@ tbody tr:nth-child(even) {
 tbody tr:hover {
     background-color: #eef3f8;
 }
+tfoot td {
+    font-weight: 700;
+    background-color: #eaf3fb;
+    border-top: 2px solid #3498db;
+}
 
 /* Pages d'authentification (connexion / inscription)            */
 .auth-body {
