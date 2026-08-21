@@ -4,7 +4,7 @@ require_once 'config.php';
 
 // Si déjà connecté, pas besoin de se réinscrire
 if (isLoggedIn()) {
-    header('Location: ' . (isAdmin() ? 'produits.php' : 'commandes.php'));
+    header('Location: ' . (isAdmin() ? 'produits.php' : 'index.php'));
     exit;
 }
 

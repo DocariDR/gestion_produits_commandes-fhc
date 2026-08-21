@@ -38,7 +38,7 @@ function requireAdmin(): void
 {
     requireLogin();
     if (!isAdmin()) {
-        header('Location: commandes.php');
+        header('Location: index.php');
         exit;
     }
 }

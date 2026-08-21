@@ -4,7 +4,7 @@ require_once 'config.php';
 
 // Si déjà connecté, on redirige directement
 if (isLoggedIn()) {
-    header('Location: ' . (isAdmin() ? 'produits.php' : 'commandes.php'));
+    header('Location: ' . (isAdmin() ? 'produits.php' : 'index.php'));
     exit;
 }
 
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['email']   = $utilisateur['email'];
             $_SESSION['role']    = $utilisateur['role'];
 
-            header('Location: ' . ($utilisateur['role'] === 'administrateur' ? 'produits.php' : 'commandes.php'));
+            header('Location: ' . ($utilisateur['role'] === 'administrateur' ? 'produits.php' : 'index.php'));
             exit;
         }
     }

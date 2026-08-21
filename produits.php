@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Gestion de Produits et Commandes</h1>
     <nav>
         <a href="produits.php" class="active">Produits</a>
-        <a href="commandes.php">Commandes</a>
+        <a href="index.php">Commandes</a>
     </nav>
     <div class="user-info">
         <span>Bonjour, <?= htmlspecialchars($_SESSION['prenom']) ?> <span class="role-badge">Administrateur</span></span>
