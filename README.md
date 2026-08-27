@@ -1,17 +1,93 @@
 # Gestion de Produits et Commandes
 
-Application PHP de gestion de produits et commandes avec authentification.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat&logo=mysql&logoColor=white)
+![Status](https://img.shields.io/badge/status-en%20cours-yellow)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+Application PHP de gestion de produits et de commandes avec authentification et gestion des rôles (utilisateur / administrateur).
 
 ## Fonctionnalités
 
-- Authentification (connexion / inscription / déconnexion)
-- Gestion des produits (administrateur)
-- Gestion des commandes (tous les utilisateurs)
+- Authentification complète (inscription, connexion, déconnexion)
+- Gestion des sessions avec régénération d'ID à la connexion
+- Gestion des produits (réservée à l'administrateur) : ajout et consultation du stock
+- Gestion des commandes (tous les utilisateurs connectés) :
+  - Calcul automatique du prix total (JavaScript)
+  - Décrémentation du stock à la commande
+  - Filtrage par mois ou par plage de dates (administrateur)
+  - Un utilisateur ne voit que ses propres commandes
+- Protection contre les injections SQL (requêtes préparées PDO)
+- Protection contre les failles XSS (échappement systématique des sorties)
+- Mots de passe hashés (`password_hash` / `password_verify`)
 
-# Base de données
+## Stack technique
 
-Importer le fichier `database.sql` pour créer la structure.
+- **Backend** : PHP (PDO)
+- **Base de données** : MySQL
+- **Frontend** : HTML5, CSS3, JavaScript vanilla
 
-# Configuration
+## Structure du projet
 
-Éditer `config.php` pour adapter les paramètres de connexion.
+```
+gestion_produits_commandes/
+├── auth.php           # Fonctions de session et de contrôle d'accès
+├── config.php         # Connexion PDO à la base de données
+├── connexion.php      # Page de connexion
+├── inscription.php    # Page d'inscription
+├── deconnexion.php    # Déconnexion / destruction de session
+├── produits.php       # Gestion des produits (admin)
+├── index.php          # Gestion des commandes
+├── style.css
+├── script.js          # Calcul dynamique du prix total
+├── database.sql       # Script de création de la base de données
+└── README.md
+```
+
+## Prérequis
+
+- PHP 8.0 ou supérieur
+- MySQL / MariaDB
+- Extension PDO MySQL activée
+
+## Installation
+
+1. Cloner le dépôt :
+   ```bash
+   git clone https://github.com/DocariDR/gestion_produits_commandes-fhc.git
+   ```
+2. Importer la base de données :
+   ```bash
+   mysql -u root -p < database.sql
+   ```
+3. Adapter les identifiants de connexion dans `config.php` si nécessaire.
+4. Lancer le serveur PHP intégré depuis le dossier du projet :
+   ```bash
+   php -S localhost:8000
+   ```
+5. Ouvrir `http://localhost:8000` dans le navigateur.
+
+> Ce projet nécessite un environnement PHP/MySQL local — il n'est pas hébergeable sur GitHub Pages.
+
+## Roadmap
+
+- [ ] Ajouter une protection CSRF sur les formulaires
+- [ ] Revérifier le stock disponible au moment de la décrémentation (éviter une condition de concurrence)
+- [ ] Ajouter des tests automatisés
+- [ ] Étendre la gestion des produits (modification, suppression)
+
+## Auteur
+
+**Ricardo Dovonou**
+
+[![GitHub](https://img.shields.io/badge/GitHub-DocariDR-181717?style=flat&logo=github&logoColor=white)](https://github.com/DocariDR)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Ricardo%20Dovonou-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ricardo-dovonou)
+[![X](https://img.shields.io/badge/X-DocariRD-000000?style=flat&logo=x&logoColor=white)](https://x.com/DocariRD)
+[![Bluesky](https://img.shields.io/badge/Bluesky-docaridr-0285FF?style=flat&logo=bluesky&logoColor=white)](https://bsky.app/profile/docaridr.bsky.social)
+
+## Licence
+
+Ce projet est sous licence MIT - voir le fichier [LICENSE](LICENSE) pour plus de détails.
