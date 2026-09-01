@@ -70,8 +70,6 @@ gestion_produits_commandes/
    ```
 5. Ouvrir `http://localhost:8000` dans le navigateur.
 
-> Ce projet nécessite un environnement PHP/MySQL local — il n'est pas hébergeable sur GitHub Pages.
-
 ## Roadmap
 
 - [ ] Ajouter une protection CSRF sur les formulaires
@@ -91,3 +89,6 @@ gestion_produits_commandes/
 ## Licence
 
 Ce projet est sous licence MIT - voir le fichier [LICENSE](LICENSE) pour plus de détails.
+
+## Périmètre de la version améliorée
+Cette base prépare la gestion des utilisateurs, des produits et des commandes.
