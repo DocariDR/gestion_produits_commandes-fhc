@@ -4,13 +4,13 @@ require_once 'config.php';
 
 // Si déjà connecté, pas besoin de se réinscrire
 if (isLoggedIn()) {
-    header('Location: ' . (isAdmin() ? 'produits.php' : 'index.php'));
+    header('Location: index.php');
     exit;
 }
 
- $errors = [];
+$errors = [];
 
- $old = [
+$old = [
     'nom'            => '',
     'prenom'         => '',
     'email'          => '',
