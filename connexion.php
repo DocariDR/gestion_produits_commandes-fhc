@@ -4,13 +4,13 @@ require_once 'config.php';
 
 // Si déjà connecté, on redirige directement
 if (isLoggedIn()) {
-    header('Location: ' . (isAdmin() ? 'produits.php' : 'index.php'));
+    header('Location: index.php');
     exit;
 }
 
- $errors = [];
- $old = ['email' => ''];
- $inscriptionOk = isset($_GET['inscription']);
+$errors = [];
+$old = ['email' => ''];
+$inscriptionOk = isset($_GET['inscription']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['email']   = $utilisateur['email'];
             $_SESSION['role']    = $utilisateur['role'];
 
-            header('Location: ' . ($utilisateur['role'] === 'administrateur' ? 'produits.php' : 'index.php'));
+            header('Location: index.php');
             exit;
         }
     }
