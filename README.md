@@ -92,3 +92,6 @@ Ce projet est sous licence MIT - voir le fichier [LICENSE](LICENSE) pour plus de
 
 ## Périmètre de la version améliorée
 Cette base prépare la gestion des utilisateurs, des produits et des commandes.
+
+## Authentification et rôles
+Les sessions distinguent les utilisateurs et les administrateurs.
