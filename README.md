@@ -70,6 +70,8 @@ gestion_produits_commandes/
    ```
 5. Ouvrir `http://localhost:8000` dans le navigateur.
 
+> Ce projet nécessite un environnement PHP/MySQL local — il n'est pas hébergeable sur GitHub Pages.
+
 ## Roadmap
 
 - [ ] Ajouter une protection CSRF sur les formulaires
@@ -95,3 +97,9 @@ Cette base prépare la gestion des utilisateurs, des produits et des commandes.
 
 ## Authentification et rôles
 Les sessions distinguent les utilisateurs et les administrateurs.
+
+## Catalogue
+Le catalogue permet de consulter et gérer les produits selon le rôle.
+
+## Commandes
+Les utilisateurs passent commande et consultent leur historique.
