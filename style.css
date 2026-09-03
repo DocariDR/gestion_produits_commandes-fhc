@@ -9,21 +9,31 @@ body {
     margin: 0;
     padding: 0;
 }
+
 header {
     background-color: #2c3e50;
     color: #fff;
-    padding: 20px 40px;
+    padding: 20px 2rem;
+}
+
+header .content-wrapper {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
 }
-header h1 {
+
+.content-wrapper {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+header .site-title {
     margin: 0;
     font-size: 1.6rem;
-    flex-basis: 100%;
 }
+
 nav {
     margin-top: 10px;
 }
@@ -41,6 +51,7 @@ nav a:hover,
 nav a.active {
     border-bottom: 2px solid #3498db;
 }
+
 .user-info {
     margin-top: 10px;
     display: flex;
@@ -49,6 +60,7 @@ nav a.active {
     font-size: 0.9rem;
     color: #ecf0f1;
 }
+
 .role-badge {
     display: inline-block;
     margin-left: 6px;
@@ -60,6 +72,7 @@ nav a.active {
     font-weight: 600;
     color: #ecf0f1;
 }
+
 .logout-link {
     color: #ecf0f1;
     background-color: rgba(255, 255, 255, 0.08);
@@ -75,15 +88,21 @@ nav a.active {
 .logout-link:hover {
     background-color: rgba(255, 255, 255, 0.18);
 }
+
 main {
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 0 20px 40px;
+    padding: 30px 40px;
 }
+
+.hero {
+    width: 100%;
+    height: 10rem;
+}
+
 .intro {
     color: #566573;
     margin-bottom: 25px;
 }
+
 .card {
     background: #fff;
     border-radius: 10px;
@@ -91,6 +110,7 @@ main {
     padding: 25px 30px;
     margin-bottom: 30px;
 }
+
 .card h2 {
     margin-top: 0;
     font-size: 1.25rem;
@@ -109,47 +129,62 @@ main {
     display: flex;
     flex-direction: column;
 }
+
 .form-group.full {
     grid-column: 1 / -1;
 }
+
 label {
     font-weight: 600;
     margin-bottom: 6px;
     font-size: 0.92rem;
 }
-input, select {
+
+input, select, textarea {
     padding: 10px 12px;
     border: 1px solid #d0d5db;
     border-radius: 6px;
     font-size: 0.95rem;
     background-color: #fff;
+    font-family: inherit;
 }
-input:focus, select:focus {
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+input:focus, select:focus, textarea:focus {
     outline: none;
     border-color: #3498db;
     box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
 }
+
 .error-msg {
     color: #c0392b;
     font-size: 0.85rem;
     margin-top: 4px;
 }
+
 .alert {
     padding: 12px 16px;
     border-radius: 6px;
     margin-bottom: 20px;
     font-size: 0.92rem;
 }
+
 .alert-error {
     background-color: #fdecea;
     color: #c0392b;
     border: 1px solid #f5c6cb;
 }
+
 .alert-success {
     background-color: #eafaf1;
     color: #1e8449;
     border: 1px solid #b7ebc6;
 }
+
 .price-preview {
     grid-column: 1 / -1;
     background-color: #eaf3fb;
@@ -160,6 +195,7 @@ input:focus, select:focus {
     font-weight: 600;
     color: #1b4f72;
 }
+
 button {
     grid-column: 1 / -1;
     justify-self: start;
@@ -188,11 +224,13 @@ thead {
     background-color: #34495e;
     color: #fff;
 }
+
 th, td {
     padding: 10px 12px;
     text-align: left;
     font-size: 0.92rem;
 }
+
 tbody tr:nth-child(even) {
     background-color: #f8f9fb;
 }
@@ -200,11 +238,13 @@ tbody tr:nth-child(even) {
 tbody tr:hover {
     background-color: #eef3f8;
 }
+
 tfoot td {
     font-weight: 700;
     background-color: #eaf3fb;
     border-top: 2px solid #3498db;
 }
+
 .empty-state {
     color: #7f8c8d;
     font-style: italic;
@@ -221,9 +261,11 @@ tfoot td {
     justify-content: center;
     z-index: 1000;
 }
+
 .modal-overlay.show {
     display: flex;
 }
+
 .modal-box {
     background: #fff;
     border-radius: 10px;
@@ -232,22 +274,32 @@ tfoot td {
     text-align: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
+
 .modal-box .icon {
     font-size: 2.5rem;
     color: #27ae60;
     margin-bottom: 10px;
 }
+
 .modal-box p {
     margin: 10px 0 20px;
     font-size: 1rem;
     color: #2c3e50;
 }
+
 .modal-box button {
     grid-column: unset;
     justify-self: center;
 }
 
-/* Pages d'authentification (connexion / inscription)            */
+@media (max-width: 640px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Pages d'authentification (connexion / inscription) */
+
 .auth-body {
     min-height: 100vh;
     display: flex;
@@ -256,28 +308,33 @@ tfoot td {
     background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
     padding: 30px 16px;
 }
+
 .auth-wrapper {
     width: 100%;
     max-width: 480px;
 }
+
 .auth-card {
     background: #fff;
     border-radius: 14px;
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
     padding: 38px 34px;
 }
+
 .auth-title {
     margin: 0 0 6px;
     font-size: 1.6rem;
     color: #2c3e50;
     text-align: center;
 }
+
 .auth-subtitle {
     margin: 0 0 24px;
     color: #7f8c8d;
     text-align: center;
     font-size: 0.92rem;
 }
+
 .auth-card .form-grid {
     grid-template-columns: 1fr 1fr;
 }
@@ -285,21 +342,25 @@ tfoot td {
 .auth-card .form-grid.form-grid-single {
     grid-template-columns: 1fr;
 }
+
 .auth-card .form-group.full {
     grid-column: 1 / -1;
 }
+
 .auth-card button {
     grid-column: 1 / -1;
     justify-self: stretch;
     text-align: center;
     margin-top: 6px;
 }
+
 .auth-switch {
     text-align: center;
     margin: 22px 0 0;
     font-size: 0.9rem;
     color: #566573;
 }
+
 .auth-switch a {
     color: #3498db;
     font-weight: 600;
@@ -309,6 +370,7 @@ tfoot td {
 .auth-switch a:hover {
     text-decoration: underline;
 }
+
 @media (max-width: 640px) {
     .auth-card {
         padding: 28px 22px;
@@ -316,5 +378,242 @@ tfoot td {
 
     .auth-card .form-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Barre de filtre des commandes (administrateur) */
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+    background-color: #f8f9fb;
+    border: 1px solid #e5e8ec;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+}
+
+.filter-bar .form-group {
+    flex: 1 1 160px;
+}
+
+.filter-bar label {
+    font-size: 0.85rem;
+}
+
+.btn-filter {
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    height: fit-content;
+}
+
+.btn-filter:hover {
+    background-color: #2980b9;
+}
+
+.btn-reset {
+    align-self: center;
+    color: #c0392b;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.btn-reset:hover {
+    text-decoration: underline;
+}
+
+/* En-tête : titre cliquable */
+
+.site-title a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Catalogue e-commerce (page d'accueil) */
+
+.catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px;
+}
+
+.product-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+    width: 100%;
+    height: 160px;
+    background-color: #eaf3fb;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.product-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+}
+
+.product-image-placeholder span {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.product-body {
+    padding: 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.product-name {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #2c3e50;
+}
+
+.product-price {
+    margin: 0;
+    font-weight: 700;
+    color: #1b4f72;
+    font-size: 1.1rem;
+}
+
+.product-stock {
+    margin: 0 0 8px;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+.product-stock.stock-out {
+    color: #c0392b;
+    font-weight: 600;
+}
+
+.btn-commander {
+    display: inline-block;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.btn-commander:hover {
+    background-color: #2980b9;
+}
+
+.btn-commander:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
+.table-thumb {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* Modale de commande (catalogue) */
+
+.modal-box-form {
+    max-width: 420px;
+    width: 100%;
+    text-align: left;
+}
+
+.modal-box-form h3 {
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+.modal-box-form .form-group {
+    margin-bottom: 16px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.modal-actions button {
+    grid-column: unset;
+    justify-self: unset;
+}
+
+.btn-secondary {
+    background-color: #ecf0f1;
+    color: #2c3e50;
+}
+
+.btn-secondary:hover {
+    background-color: #dfe4e6;
+}
+
+/* Page Profil */
+
+.profile-info p {
+    margin: 8px 0;
+    font-size: 0.95rem;
+}
+
+.role-badge-dark {
+    background-color: rgba(52, 152, 219, 0.12);
+    border-color: #3498db;
+    color: #1b4f72;
+}
+
+/* Page A propos */
+
+.about-list {
+    margin: 0;
+    padding-left: 20px;
+    color: #445566;
+    line-height: 1.8;
+}
+
+@media (max-width: 640px) {
+    .catalogue-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     }
 }
