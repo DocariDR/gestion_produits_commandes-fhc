@@ -3,7 +3,7 @@ require_once 'auth.php';
 require_once 'config.php';
 require_once 'layout.php';
 
-$produits = $pdo->query('SELECT * FROM produits ORDER BY id DESC limit 8 offset 5')->fetchAll();
+$produits = $pdo->query('SELECT * FROM produits ORDER BY id DESC limit 8')->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
