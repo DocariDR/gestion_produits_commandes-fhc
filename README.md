@@ -8,14 +8,18 @@
 ![Status](https://img.shields.io/badge/status-en%20cours-yellow)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-Application PHP de gestion de produits et de commandes avec authentification et gestion des rôles (utilisateur / administrateur).
+Site marchand PHP (« iTech ») avec catalogue de produits, prise de commande, authentification et gestion des rôles (utilisateur / administrateur).
 
 ## Fonctionnalités
 
 - Authentification complète (inscription, connexion, déconnexion)
 - Gestion des sessions avec régénération d'ID à la connexion
+- Page d'accueil avec catalogue de produits et commande directe (modale AJAX)
+- Page « À propos » et formulaire de contact (messages enregistrés en base)
+- Espace « Mon profil » : informations du compte, historique des commandes, et pour l'administrateur, les messages de contact reçus
 - Gestion des produits (réservée à l'administrateur) : ajout et consultation du stock
-- Gestion des commandes (tous les utilisateurs connectés) :
+- Gestion des commandes :
+  - Commande via le catalogue (AJAX) ou via un formulaire dédié
   - Calcul automatique du prix total (JavaScript)
   - Décrémentation du stock à la commande
   - Filtrage par mois ou par plage de dates (administrateur)
@@ -36,14 +40,20 @@ Application PHP de gestion de produits et de commandes avec authentification et 
 gestion_produits_commandes/
 ├── auth.php           # Fonctions de session et de contrôle d'accès
 ├── config.php         # Connexion PDO à la base de données
-├── connexion.php      # Page de connexion
-├── inscription.php    # Page d'inscription
-├── deconnexion.php    # Déconnexion / destruction de session
-├── produits.php       # Gestion des produits (admin)
-├── index.php          # Gestion des commandes
+├── layout.php         # En-tête et navigation communs à toutes les pages
+├── index.php          # Accueil : catalogue de produits et commande directe
+├── a-propos.php       # Page « À propos »
+├── contact.php         # Formulaire de contact
+├── connexion.php       # Page de connexion
+├── inscription.php     # Page d'inscription
+├── deconnexion.php     # Déconnexion / destruction de session
+├── profil.php           # Espace personnel : infos, commandes, messages (admin)
+├── produits.php         # Gestion des produits (admin)
+├── commandes.php        # Formulaire de commande et historique
+├── commander.php        # Endpoint AJAX pour la commande depuis le catalogue
 ├── style.css
-├── script.js          # Calcul dynamique du prix total
-├── database.sql       # Script de création de la base de données
+├── script.js             # Calcul dynamique du prix total, modales
+├── database.sql          # Script de création de la base de données
 └── README.md
 ```
 
@@ -70,12 +80,12 @@ gestion_produits_commandes/
    ```
 5. Ouvrir `http://localhost:8000` dans le navigateur.
 
-> Ce projet nécessite un environnement PHP/MySQL local — il n'est pas hébergeable sur GitHub Pages.
+> Ce projet nécessite un environnement PHP/MySQL local - il n'est pas hébergeable sur GitHub Pages.
 
 ## Roadmap
 
 - [ ] Ajouter une protection CSRF sur les formulaires
-- [ ] Revérifier le stock disponible au moment de la décrémentation (éviter une condition de concurrence)
+- [ ] Revérifier le stock disponible au moment de la décrémentation (éviter une condition de concurrence), sur `commandes.php` et `commander.php`
 - [ ] Ajouter des tests automatisés
 - [ ] Étendre la gestion des produits (modification, suppression)
 
@@ -91,15 +101,3 @@ gestion_produits_commandes/
 ## Licence
 
 Ce projet est sous licence MIT - voir le fichier [LICENSE](LICENSE) pour plus de détails.
-
-## Périmètre de la version améliorée
-Cette base prépare la gestion des utilisateurs, des produits et des commandes.
-
-## Authentification et rôles
-Les sessions distinguent les utilisateurs et les administrateurs.
-
-## Catalogue
-Le catalogue permet de consulter et gérer les produits selon le rôle.
-
-## Commandes
-Les utilisateurs passent commande et consultent leur historique.
