@@ -124,6 +124,27 @@ if (!isAdmin()) {
     }
 }
 
+$parPage = 5;
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+if ($page < 1) {
+    $page = 1;
+}
+
+// Total filtré (pour le nombre de pages) et somme cumulée sur TOUT le filtré, pas juste la page affichée
+$sqlCount = 'SELECT COUNT(*), COALESCE(SUM(montant_total), 0) FROM commandes c';
+if (!empty($whereClauses)) {
+    $sqlCount .= ' WHERE ' . implode(' AND ', $whereClauses);
+}
+$stmtCount = $pdo->prepare($sqlCount);
+$stmtCount->execute($params);
+[$totalCommandes, $totalCumule] = $stmtCount->fetch(PDO::FETCH_NUM);
+$totalCommandes = (int)$totalCommandes;
+$totalCumule = (float)$totalCumule;
+
+$totalPages = (int)ceil($totalCommandes / $parPage);
+if ($totalPages > 0 && $page > $totalPages) {
+    $page = $totalPages;
+}
 $sql = 'SELECT c.*, p.nom_produit, u.nom AS nom_utilisateur, u.prenom AS prenom_utilisateur, u.email AS email_utilisateur
         FROM commandes c
         JOIN produits p ON p.id = c.produit_id
@@ -133,16 +154,17 @@ if (!empty($whereClauses)) {
     $sql .= ' WHERE ' . implode(' AND ', $whereClauses);
 }
 
-$sql .= ' ORDER BY c.id DESC';
+$sql .= ' ORDER BY c.id DESC LIMIT :limit OFFSET :offset';
 
+$offset = ($page - 1) * $parPage;
 $stmtCommandes = $pdo->prepare($sql);
-$stmtCommandes->execute($params);
-$commandes = $stmtCommandes->fetchAll();
-
-$totalCumule = 0;
-foreach ($commandes as $c) {
-    $totalCumule += (float)$c['montant_total'];
+foreach ($params as $key => $value) {
+    $stmtCommandes->bindValue($key, $value);
 }
+$stmtCommandes->bindValue(':limit', $parPage, PDO::PARAM_INT);
+$stmtCommandes->bindValue(':offset', $offset, PDO::PARAM_INT);
+$stmtCommandes->execute();
+$commandes = $stmtCommandes->fetchAll();
 
 // Liste des mois disponibles pour le filtre admin
 $moisDisponibles = [];
@@ -250,6 +272,26 @@ $produitsJson = json_encode(array_map(function ($p) {
                         </tr>
                     </tfoot>
                 </table>
+            <?php endif; ?>
+            <?php if ($totalPages > 1): ?>
+                <nav class="pagination" aria-label="Pagination des commandes">
+                    <?php
+                    $filtreParams = array_filter([
+                        'mois'       => $filtreMois,
+                        'date_debut' => $filtreDateDebut,
+                        'date_fin'   => $filtreDateFin,
+                    ]);
+                    ?>
+                    <?php if ($page > 1): ?>
+                        <a href="?<?= http_build_query(array_merge($filtreParams, ['page' => $page - 1])) ?>" class="pagination-link">&laquo; Précédent</a>
+                    <?php endif; ?>
+                    <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                        <a href="?<?= http_build_query(array_merge($filtreParams, ['page' => $i])) ?>" class="pagination-link <?= $i === $page ? 'active' : '' ?>"><?= $i ?></a>
+                    <?php endfor; ?>
+                    <?php if ($page < $totalPages): ?>
+                        <a href="?<?= http_build_query(array_merge($filtreParams, ['page' => $page + 1])) ?>" class="pagination-link">Suivant &raquo;</a>
+                    <?php endif; ?>
+                </nav>
             <?php endif; ?>
         </div>
     

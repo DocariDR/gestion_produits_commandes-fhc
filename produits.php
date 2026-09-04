@@ -73,7 +73,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Récupération de la liste des produits
-$produits = $pdo->query('SELECT * FROM produits ORDER BY id DESC')->fetchAll();
+$parPage = 5;
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+if ($page < 1) {
+    $page = 1;
+}
+
+$totalProduits = (int)$pdo->query('SELECT COUNT(*) FROM produits')->fetchColumn();
+$totalPages = (int)ceil($totalProduits / $parPage);
+if ($totalPages > 0 && $page > $totalPages) {
+    $page = $totalPages;
+}
+
+$offset = ($page - 1) * $parPage;
+$stmt = $pdo->prepare('SELECT * FROM produits ORDER BY id DESC LIMIT :limit OFFSET :offset');
+$stmt->bindValue(':limit', $parPage, PDO::PARAM_INT);
+$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+$stmt->execute();
+$produits = $stmt->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -182,7 +199,7 @@ $produits = $pdo->query('SELECT * FROM produits ORDER BY id DESC')->fetchAll();
                                     <?php if (!empty($p['image_url'])): ?>
                                         <img src="<?= htmlspecialchars($p['image_url']) ?>" alt="" class="table-thumb">
                                     <?php else: ?>
-                                        <span class="empty-state">—</span>
+                                        <span class="empty-state">-</span>
                                     <?php endif; ?>
                                 </td>
                                 <td><?= htmlspecialchars($p['nom_produit']) ?></td>
@@ -193,6 +210,19 @@ $produits = $pdo->query('SELECT * FROM produits ORDER BY id DESC')->fetchAll();
                         <?php endforeach; ?>
                     </tbody>
                 </table>
+            <?php endif; ?>
+            <?php if ($totalPages > 1): ?>
+                <nav class="pagination" aria-label="Pagination des produits">
+                    <?php if ($page > 1): ?>
+                        <a href="?page=<?= $page - 1 ?>" class="pagination-link">&laquo; Précédent</a>
+                    <?php endif; ?>
+                    <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                        <a href="?page=<?= $i ?>" class="pagination-link <?= $i === $page ? 'active' : '' ?>"><?= $i ?></a>
+                    <?php endfor; ?>
+                    <?php if ($page < $totalPages): ?>
+                        <a href="?page=<?= $page + 1 ?>" class="pagination-link">Suivant &raquo;</a>
+                    <?php endif; ?>
+                </nav>
             <?php endif; ?>
         </div>
     </div>
