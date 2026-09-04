@@ -3,7 +3,23 @@ require_once 'auth.php';
 require_once 'config.php';
 require_once 'layout.php';
 
-$produits = $pdo->query('SELECT * FROM produits ORDER BY id DESC limit 8')->fetchAll();
+$parPage = 8;
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+if ($page < 1) {
+    $page = 1;
+}
+
+$totalProduits = (int)$pdo->query('SELECT COUNT(*) FROM produits')->fetchColumn();
+$totalPages = (int)ceil($totalProduits / $parPage);
+if ($totalPages > 0 && $page > $totalPages) {
+    $page = $totalPages; // évite un ?page=999 qui renverrait une page vide
+}
+$offset = ($page - 1) * $parPage;
+$stmt = $pdo->prepare('SELECT * FROM produits ORDER BY id DESC LIMIT :limit OFFSET :offset');
+$stmt->bindValue(':limit', $parPage, PDO::PARAM_INT);
+$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+$stmt->execute();
+$produits = $stmt->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -79,6 +95,21 @@ $produits = $pdo->query('SELECT * FROM produits ORDER BY id DESC limit 8')->fetc
             </div>
             <?php endif; ?>
         </div>
+        <?php if ($totalPages > 1): ?>
+            <nav class="pagination" aria-label="Pagination du catalogue">
+                <?php if ($page > 1): ?>
+                    <a href="?page=<?= $page - 1 ?>" class="pagination-link">&laquo; Précédent</a>
+                <?php endif; ?>
+
+                <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                    <a href="?page=<?= $i ?>" class="pagination-link <?= $i === $page ? 'active' : '' ?>"><?= $i ?></a>
+                <?php endfor; ?>
+
+                <?php if ($page < $totalPages): ?>
+                    <a href="?page=<?= $page + 1 ?>" class="pagination-link">Suivant &raquo;</a>
+                <?php endif; ?>
+            </nav>
+        <?php endif; ?>
     </section>
 </main>
 

@@ -637,6 +637,37 @@ tfoot td {
     line-height: 1.8;
 }
 
+/* Pagination */
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.pagination-link {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background-color: #ecf0f1;
+    color: #2c3e50;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.pagination-link:hover {
+    background-color: #dfe4e6;
+}
+
+.pagination-link.active {
+    background-color: #3498db;
+    color: #fff;
+}
+
 @media (max-width: 640px) {
     .catalogue-grid {
         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
