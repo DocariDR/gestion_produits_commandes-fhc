@@ -37,6 +37,18 @@ if (contactInput) {
     });
 }
 
+// Menu hamburger
+const hamburgerBtn = document.getElementById('hamburgerBtn');
+const navWrapper = document.getElementById('navWrapper');
+
+if (hamburgerBtn && navWrapper) {
+    hamburgerBtn.addEventListener('click', () => {
+        const isOpen = navWrapper.classList.toggle('open');
+        hamburgerBtn.classList.toggle('active', isOpen);
+        hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+}
+
 /* Modale de commande - page d'accueil (catalogue e-commerce)     */
 
 (function () {

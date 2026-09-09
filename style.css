@@ -34,6 +34,41 @@ header .site-title {
     font-size: 1.6rem;
 }
 
+/* Menu hamburger (mobile) */
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 28px;
+    height: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.hamburger span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: #fff;
+    border-radius: 2px;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+}
+
 nav {
     margin-top: 10px;
 }
@@ -671,5 +706,34 @@ tfoot td {
 @media (max-width: 640px) {
     .catalogue-grid {
         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .nav-wrapper {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .nav-wrapper.open {
+        display: flex;
+    }
+
+    nav {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 0;
+    }
+
+    .user-info {
+        margin-top: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
     }
 }
