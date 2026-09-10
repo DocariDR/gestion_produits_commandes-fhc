@@ -14,16 +14,18 @@ Site marchand PHP (« iTech ») avec catalogue de produits, prise de commande, a
 
 - Authentification complète (inscription, connexion, déconnexion)
 - Gestion des sessions avec régénération d'ID à la connexion
-- Page d'accueil avec catalogue de produits et commande directe (modale AJAX)
+- Page d'accueil avec catalogue de produits paginé et commande directe (modale AJAX)
 - Page « À propos » et formulaire de contact (messages enregistrés en base)
-- Espace « Mon profil » : informations du compte, historique des commandes, et pour l'administrateur, les messages de contact reçus
-- Gestion des produits (réservée à l'administrateur) : ajout et consultation du stock
+- Espace « Mon profil » : informations du compte, historique des commandes, et pour l'administrateur, les messages de contact reçus - chaque liste dispose de sa propre pagination indépendante
+- Gestion des produits (réservée à l'administrateur) : ajout, consultation du stock, liste paginée
 - Gestion des commandes :
   - Commande via le catalogue (AJAX) ou via un formulaire dédié
   - Calcul automatique du prix total (JavaScript)
   - Décrémentation du stock à la commande
-  - Filtrage par mois ou par plage de dates (administrateur)
+  - Filtrage par mois ou par plage de dates (administrateur), combiné à la pagination
   - Un utilisateur ne voit que ses propres commandes
+- Menu de navigation responsive avec menu hamburger sur petits écrans
+- Protection CSRF sur l'ensemble des formulaires (jeton en session, vérifié à chaque soumission)
 - Protection contre les injections SQL (requêtes préparées PDO)
 - Protection contre les failles XSS (échappement systématique des sorties)
 - Mots de passe hashés (`password_hash` / `password_verify`)
@@ -38,22 +40,22 @@ Site marchand PHP (« iTech ») avec catalogue de produits, prise de commande, a
 
 ```
 gestion_produits_commandes/
-├── auth.php           # Fonctions de session et de contrôle d'accès
+├── auth.php           # Session, contrôle d'accès, jeton CSRF
 ├── config.php         # Connexion PDO à la base de données
-├── layout.php         # En-tête et navigation communs à toutes les pages
-├── index.php          # Accueil : catalogue de produits et commande directe
+├── layout.php         # En-tête, navigation et menu hamburger communs
+├── index.php          # Accueil : catalogue paginé et commande directe
 ├── a-propos.php       # Page « À propos »
-├── contact.php         # Formulaire de contact
-├── connexion.php       # Page de connexion
-├── inscription.php     # Page d'inscription
-├── deconnexion.php     # Déconnexion / destruction de session
-├── profil.php           # Espace personnel : infos, commandes, messages (admin)
-├── produits.php         # Gestion des produits (admin)
-├── commandes.php        # Formulaire de commande et historique
-├── commander.php        # Endpoint AJAX pour la commande depuis le catalogue
+├── contact.php        # Formulaire de contact
+├── connexion.php      # Page de connexion
+├── inscription.php    # Page d'inscription
+├── deconnexion.php    # Déconnexion / destruction de session
+├── profil.php         # Espace personnel : infos, commandes, messages (admin)
+├── produits.php       # Gestion des produits (admin), liste paginée
+├── commandes.php      # Formulaire de commande, historique filtré et paginé
+├── commander.php      # Endpoint AJAX pour la commande depuis le catalogue
 ├── style.css
-├── script.js             # Calcul dynamique du prix total, modales
-├── database.sql          # Script de création de la base de données
+├── script.js           # Calcul du prix, modales, menu hamburger
+├── database.sql        # Script de création de la base de données
 └── README.md
 ```
 
@@ -84,7 +86,6 @@ gestion_produits_commandes/
 
 ## Roadmap
 
-- [ ] Ajouter une protection CSRF sur les formulaires
 - [ ] Revérifier le stock disponible au moment de la décrémentation (éviter une condition de concurrence), sur `commandes.php` et `commander.php`
 - [ ] Ajouter des tests automatisés
 - [ ] Étendre la gestion des produits (modification, suppression)
