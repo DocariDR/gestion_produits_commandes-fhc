@@ -119,6 +119,7 @@ $produits = $stmt->fetchAll();
         <h3 id="modalProductName">Commander un produit</h3>
         <form id="formCommandeModal" novalidate>
             <input type="hidden" id="modalProduitId" name="produit_id">
+            <input type="hidden" id="modalCsrfToken" name="csrf_token" value="<?= htmlspecialchars(csrfToken()) ?>">
 
             <div class="form-group">
                 <label for="modalQuantite">Quantité</label>

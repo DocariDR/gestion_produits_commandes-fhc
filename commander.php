@@ -20,6 +20,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+if (!verifyCsrfToken($_POST['csrf_token'] ?? null)) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Jeton de sécurité invalide, merci de recharger la page.']);
+    exit;
+}
+
 $produit_id = (int)($_POST['produit_id'] ?? 0);
 $quantite   = (int)($_POST['quantite'] ?? 0);
 $telephone  = trim($_POST['telephone'] ?? '');

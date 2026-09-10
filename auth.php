@@ -42,3 +42,22 @@ function requireAdmin(): void
         exit;
     }
 }
+
+/**
+ * Génère (ou réutilise) un jeton CSRF pour la session en cours.
+ */
+function csrfToken(): string
+{
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+/**
+ * Vérifie le jeton CSRF reçu d'un formulaire.
+ */
+function verifyCsrfToken(?string $token): bool
+{
+    return !empty($token) && !empty($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
+}

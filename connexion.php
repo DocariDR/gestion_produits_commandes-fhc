@@ -14,39 +14,44 @@ $inscriptionOk = isset($_GET['inscription']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $email        = trim($_POST['email'] ?? '');
-    $mot_de_passe = (string)($_POST['mot_de_passe'] ?? '');
+    if(verifyCsrfToken($_POST['csrf_token'] ?? null)) {
 
-    $old = compact('email');
+        $email        = trim($_POST['email'] ?? '');
+        $mot_de_passe = (string)($_POST['mot_de_passe'] ?? '');
 
-    if ($email === '') {
-        $errors['email'] = "L'email est obligatoire.";
-    }
+        $old = compact('email');
 
-    if ($mot_de_passe === '') {
-        $errors['mot_de_passe'] = 'Le mot de passe est obligatoire.';
-    }
-
-    if (empty($errors)) {
-        $stmt = $pdo->prepare('SELECT * FROM utilisateurs WHERE email = :email');
-        $stmt->execute([':email' => $email]);
-        $utilisateur = $stmt->fetch();
-
-        if (!$utilisateur || !password_verify($mot_de_passe, $utilisateur['mot_de_passe'])) {
-            $errors['general'] = 'Email ou mot de passe incorrect.';
-        } else {
-            // Régénérer l'ID de session pour éviter la fixation de session
-            session_regenerate_id(true);
-
-            $_SESSION['user_id'] = $utilisateur['id'];
-            $_SESSION['nom']     = $utilisateur['nom'];
-            $_SESSION['prenom']  = $utilisateur['prenom'];
-            $_SESSION['email']   = $utilisateur['email'];
-            $_SESSION['role']    = $utilisateur['role'];
-
-            header('Location: index.php');
-            exit;
+        if ($email === '') {
+            $errors['email'] = "L'email est obligatoire.";
         }
+
+        if ($mot_de_passe === '') {
+            $errors['mot_de_passe'] = 'Le mot de passe est obligatoire.';
+        }
+
+        if (empty($errors)) {
+            $stmt = $pdo->prepare('SELECT * FROM utilisateurs WHERE email = :email');
+            $stmt->execute([':email' => $email]);
+            $utilisateur = $stmt->fetch();
+
+            if (!$utilisateur || !password_verify($mot_de_passe, $utilisateur['mot_de_passe'])) {
+                $errors['general'] = 'Email ou mot de passe incorrect.';
+            } else {
+                // Régénérer l'ID de session pour éviter la fixation de session
+                session_regenerate_id(true);
+
+                $_SESSION['user_id'] = $utilisateur['id'];
+                $_SESSION['nom']     = $utilisateur['nom'];
+                $_SESSION['prenom']  = $utilisateur['prenom'];
+                $_SESSION['email']   = $utilisateur['email'];
+                $_SESSION['role']    = $utilisateur['role'];
+
+                header('Location: index.php');
+                exit;
+            }
+        }
+    }else {
+        $errors['csrf'] = 'Jeton de sécurité invalide, merci de réessayer.';
     }
 }
 ?>
@@ -68,12 +73,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php if ($inscriptionOk): ?>
             <div class="alert alert-success">Votre compte a été créé avec succès. Vous pouvez vous connecter.</div>
         <?php endif; ?>
-
-        <?php if (isset($errors['general'])): ?>
+                
+        <?php if (isset($errors['csrf'])): ?>
+            <div class="alert alert-error"><?= htmlspecialchars($errors['csrf']) ?></div>
+        <?php elseif (isset($errors['general'])): ?>
             <div class="alert alert-error"><?= htmlspecialchars($errors['general']) ?></div>
         <?php endif; ?>
 
         <form method="POST" action="connexion.php" novalidate>
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken()) ?>">
             <div class="form-grid form-grid-single">
 
                 <div class="form-group">

@@ -15,45 +15,50 @@ $old = [
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $nom_complet = trim($_POST['nom_complet'] ?? '');
-    $email       = trim($_POST['email'] ?? '');
-    $objet       = trim($_POST['objet'] ?? '');
-    $message     = trim($_POST['message'] ?? '');
+    if(verifyCsrfToken($_POST['csrf_token'] ?? null)) {
 
-    $old = compact('nom_complet', 'email', 'objet', 'message');
+        $nom_complet = trim($_POST['nom_complet'] ?? '');
+        $email       = trim($_POST['email'] ?? '');
+        $objet       = trim($_POST['objet'] ?? '');
+        $message     = trim($_POST['message'] ?? '');
 
-    if ($nom_complet === '') {
-        $errors['nom_complet'] = 'Le nom complet est obligatoire.';
-    }
+        $old = compact('nom_complet', 'email', 'objet', 'message');
 
-    if ($email === '') {
-        $errors['email'] = "L'email est obligatoire.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors['email'] = "Le format de l'email est invalide.";
-    }
+        if ($nom_complet === '') {
+            $errors['nom_complet'] = 'Le nom complet est obligatoire.';
+        }
 
-    if ($objet === '') {
-        $errors['objet'] = "L'objet est obligatoire.";
-    }
+        if ($email === '') {
+            $errors['email'] = "L'email est obligatoire.";
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = "Le format de l'email est invalide.";
+        }
 
-    if ($message === '') {
-        $errors['message'] = 'Le message est obligatoire.';
-    }
+        if ($objet === '') {
+            $errors['objet'] = "L'objet est obligatoire.";
+        }
 
-    if (empty($errors)) {
-        $stmt = $pdo->prepare(
-            'INSERT INTO messages_contact (nom_complet, email, objet, message)
-             VALUES (:nom_complet, :email, :objet, :message)'
-        );
-        $stmt->execute([
-            ':nom_complet' => $nom_complet,
-            ':email'       => $email,
-            ':objet'       => $objet,
-            ':message'     => $message,
-        ]);
+        if ($message === '') {
+            $errors['message'] = 'Le message est obligatoire.';
+        }
 
-        $success = true;
-        $old = ['nom_complet' => '', 'email' => '', 'objet' => '', 'message' => ''];
+        if (empty($errors)) {
+            $stmt = $pdo->prepare(
+                'INSERT INTO messages_contact (nom_complet, email, objet, message)
+                VALUES (:nom_complet, :email, :objet, :message)'
+            );
+            $stmt->execute([
+                ':nom_complet' => $nom_complet,
+                ':email'       => $email,
+                ':objet'       => $objet,
+                ':message'     => $message,
+            ]);
+
+            $success = true;
+            $old = ['nom_complet' => '', 'email' => '', 'objet' => '', 'message' => ''];
+        }
+    }else {
+        $errors['csrf'] = 'Jeton de sécurité invalide, merci de réessayer.';
     }
 }
 ?>
@@ -80,11 +85,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="alert alert-success">Votre message a été envoyé avec succès. Merci de nous avoir contactés !</div>
             <?php endif; ?>
     
-            <?php if (!empty($errors)): ?>
+            <?php if (isset($errors['csrf'])): ?>
+                <div class="alert alert-error"><?= htmlspecialchars($errors['csrf']) ?></div>
+            <?php elseif (!empty($errors)): ?>
                 <div class="alert alert-error">Merci de corriger les champs indiqués ci-dessous.</div>
             <?php endif; ?>
-    
+
             <form method="POST" action="contact.php" novalidate>
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken()) ?>">
                 <div class="form-grid">
     
                     <div class="form-group">

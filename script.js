@@ -155,6 +155,7 @@ if (hamburgerBtn && navWrapper) {
             formData.append('produit_id', modalProduitId.value);
             formData.append('quantite', quantite);
             formData.append('telephone', modalTelephone.value.trim());
+            formData.append('csrf_token', document.getElementById('modalCsrfToken').value);
 
             const btnLancer = document.getElementById('btnLancerCommande');
             btnLancer.disabled = true;

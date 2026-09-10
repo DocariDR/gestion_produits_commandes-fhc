@@ -19,56 +19,61 @@ $old = [
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $nom_produit     = trim($_POST['nom_produit'] ?? '');
-    $quantite_stock  = trim($_POST['quantite_stock'] ?? '');
-    $prix_unitaire   = trim($_POST['prix_unitaire'] ?? '');
-    $nom_fournisseur = trim($_POST['nom_fournisseur'] ?? '');
-    $image_url       = trim($_POST['image_url'] ?? '');
+    if(verifyCsrfToken($_POST['csrf_token'] ?? null)) {
 
-    $old = compact('nom_produit', 'quantite_stock', 'prix_unitaire', 'nom_fournisseur', 'image_url');
+        $nom_produit     = trim($_POST['nom_produit'] ?? '');
+        $quantite_stock  = trim($_POST['quantite_stock'] ?? '');
+        $prix_unitaire   = trim($_POST['prix_unitaire'] ?? '');
+        $nom_fournisseur = trim($_POST['nom_fournisseur'] ?? '');
+        $image_url       = trim($_POST['image_url'] ?? '');
 
-    // Validation
-    if ($nom_produit === '') {
-        $errors['nom_produit'] = 'Le nom du produit est obligatoire.';
-    }
+        $old = compact('nom_produit', 'quantite_stock', 'prix_unitaire', 'nom_fournisseur', 'image_url');
 
-    if ($quantite_stock === '') {
-        $errors['quantite_stock'] = 'La quantité en stock est obligatoire.';
-    } elseif (!ctype_digit($quantite_stock) || (int)$quantite_stock < 0) {
-        $errors['quantite_stock'] = 'La quantité doit être un nombre entier positif.';
-    }
+        // Validation
+        if ($nom_produit === '') {
+            $errors['nom_produit'] = 'Le nom du produit est obligatoire.';
+        }
 
-    if ($prix_unitaire === '') {
-        $errors['prix_unitaire'] = 'Le prix unitaire est obligatoire.';
-    } elseif (!is_numeric($prix_unitaire) || (float)$prix_unitaire <= 0) {
-        $errors['prix_unitaire'] = 'Le prix doit être un nombre décimal positif.';
-    }
+        if ($quantite_stock === '') {
+            $errors['quantite_stock'] = 'La quantité en stock est obligatoire.';
+        } elseif (!ctype_digit($quantite_stock) || (int)$quantite_stock < 0) {
+            $errors['quantite_stock'] = 'La quantité doit être un nombre entier positif.';
+        }
 
-    if ($nom_fournisseur === '') {
-        $errors['nom_fournisseur'] = 'Le nom du fournisseur est obligatoire.';
-    }
+        if ($prix_unitaire === '') {
+            $errors['prix_unitaire'] = 'Le prix unitaire est obligatoire.';
+        } elseif (!is_numeric($prix_unitaire) || (float)$prix_unitaire <= 0) {
+            $errors['prix_unitaire'] = 'Le prix doit être un nombre décimal positif.';
+        }
 
-    if ($image_url !== '' && !filter_var($image_url, FILTER_VALIDATE_URL)) {
-        $errors['image_url'] = "L'URL de l'image est invalide.";
-    }
+        if ($nom_fournisseur === '') {
+            $errors['nom_fournisseur'] = 'Le nom du fournisseur est obligatoire.';
+        }
 
-    // Insertion si aucune erreur
-    if (empty($errors)) {
-        $stmt = $pdo->prepare(
-            'INSERT INTO produits (nom_produit, quantite_stock, prix_unitaire, nom_fournisseur, image_url)
-             VALUES (:nom_produit, :quantite_stock, :prix_unitaire, :nom_fournisseur, :image_url)'
-        );
-        $stmt->execute([
-            ':nom_produit'     => $nom_produit,
-            ':quantite_stock'  => (int)$quantite_stock,
-            ':prix_unitaire'   => (float)$prix_unitaire,
-            ':nom_fournisseur' => $nom_fournisseur,
-            ':image_url'       => $image_url !== '' ? $image_url : null,
-        ]);
+        if ($image_url !== '' && !filter_var($image_url, FILTER_VALIDATE_URL)) {
+            $errors['image_url'] = "L'URL de l'image est invalide.";
+        }
 
-        $success = true;
-        // On réinitialise le formulaire après succès
-        $old = ['nom_produit' => '', 'quantite_stock' => '', 'prix_unitaire' => '', 'nom_fournisseur' => '', 'image_url' => ''];
+        // Insertion si aucune erreur
+        if (empty($errors)) {
+            $stmt = $pdo->prepare(
+                'INSERT INTO produits (nom_produit, quantite_stock, prix_unitaire, nom_fournisseur, image_url)
+                VALUES (:nom_produit, :quantite_stock, :prix_unitaire, :nom_fournisseur, :image_url)'
+            );
+            $stmt->execute([
+                ':nom_produit'     => $nom_produit,
+                ':quantite_stock'  => (int)$quantite_stock,
+                ':prix_unitaire'   => (float)$prix_unitaire,
+                ':nom_fournisseur' => $nom_fournisseur,
+                ':image_url'       => $image_url !== '' ? $image_url : null,
+            ]);
+
+            $success = true;
+            // On réinitialise le formulaire après succès
+            $old = ['nom_produit' => '', 'quantite_stock' => '', 'prix_unitaire' => '', 'nom_fournisseur' => '', 'image_url' => ''];
+        }
+    }else {
+        $errors['csrf'] = 'Jeton de sécurité invalide, merci de réessayer.';
     }
 }
 
@@ -119,11 +124,14 @@ $produits = $stmt->fetchAll();
                 <div class="alert alert-success">Le produit a été enregistré avec succès !</div>
             <?php endif; ?>
     
-            <?php if (!empty($errors)): ?>
+            <?php if (isset($errors['csrf'])): ?>
+                <div class="alert alert-error"><?= htmlspecialchars($errors['csrf']) ?></div>
+            <?php elseif (!empty($errors)): ?>
                 <div class="alert alert-error">Merci de corriger les champs indiqués ci-dessous.</div>
             <?php endif; ?>
-    
+
             <form method="POST" action="produits.php" novalidate>
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken()) ?>">
                 <div class="form-grid">
     
                     <div class="form-group">

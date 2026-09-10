@@ -20,86 +20,91 @@ $old = [
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $nom             = trim($_POST['nom'] ?? '');
-    $prenom          = trim($_POST['prenom'] ?? '');
-    $email           = trim($_POST['email'] ?? '');
-    $date_naissance  = trim($_POST['date_naissance'] ?? '');
-    $mot_de_passe    = (string)($_POST['mot_de_passe'] ?? '');
-    $confirmation    = (string)($_POST['confirmation'] ?? '');
-    $role            = trim($_POST['role'] ?? '');
+    if(verifyCsrfToken($_POST['csrf_token'] ?? null)) {
 
-    $old = compact('nom', 'prenom', 'email', 'date_naissance', 'role');
+        $nom             = trim($_POST['nom'] ?? '');
+        $prenom          = trim($_POST['prenom'] ?? '');
+        $email           = trim($_POST['email'] ?? '');
+        $date_naissance  = trim($_POST['date_naissance'] ?? '');
+        $mot_de_passe    = (string)($_POST['mot_de_passe'] ?? '');
+        $confirmation    = (string)($_POST['confirmation'] ?? '');
+        $role            = trim($_POST['role'] ?? '');
 
-    // Validation
-    if ($nom === '') {
-        $errors['nom'] = 'Le nom est obligatoire.';
-    }
+        $old = compact('nom', 'prenom', 'email', 'date_naissance', 'role');
 
-    if ($prenom === '') {
-        $errors['prenom'] = 'Le prénom est obligatoire.';
-    }
-
-    if ($email === '') {
-        $errors['email'] = "L'email est obligatoire.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors['email'] = "Le format de l'email est invalide.";
-    }
-
-    if ($date_naissance === '') {
-        $errors['date_naissance'] = 'La date de naissance est obligatoire.';
-    } else {
-        $d = DateTime::createFromFormat('Y-m-d', $date_naissance);
-        if (!$d || $d->format('Y-m-d') !== $date_naissance) {
-            $errors['date_naissance'] = 'La date de naissance est invalide.';
-        } elseif ($d > new DateTime()) {
-            $errors['date_naissance'] = 'La date de naissance ne peut pas être dans le futur.';
+        // Validation
+        if ($nom === '') {
+            $errors['nom'] = 'Le nom est obligatoire.';
         }
-    }
 
-    if ($mot_de_passe === '') {
-        $errors['mot_de_passe'] = 'Le mot de passe est obligatoire.';
-    } elseif (strlen($mot_de_passe) < 6) {
-        $errors['mot_de_passe'] = 'Le mot de passe doit contenir au moins 6 caractères.';
-    }
-
-    if ($confirmation === '') {
-        $errors['confirmation'] = 'La confirmation du mot de passe est obligatoire.';
-    } elseif ($mot_de_passe !== '' && $confirmation !== $mot_de_passe) {
-        $errors['confirmation'] = 'Les mots de passe ne correspondent pas.';
-    }
-
-    if (!in_array($role, ['utilisateur', 'administrateur'], true)) {
-        $errors['role'] = 'Veuillez sélectionner un rôle valide.';
-    }
-
-    // Vérifier l'unicité de l'email seulement si le format est déjà valide
-    if (!isset($errors['email'])) {
-        $stmt = $pdo->prepare('SELECT id FROM utilisateurs WHERE email = :email');
-        $stmt->execute([':email' => $email]);
-        if ($stmt->fetch()) {
-            $errors['email'] = 'Un compte existe déjà avec cet email.';
+        if ($prenom === '') {
+            $errors['prenom'] = 'Le prénom est obligatoire.';
         }
-    }
 
-    // Insertion
-    if (empty($errors)) {
-        $hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
+        if ($email === '') {
+            $errors['email'] = "L'email est obligatoire.";
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors['email'] = "Le format de l'email est invalide.";
+        }
 
-        $stmt = $pdo->prepare(
-            'INSERT INTO utilisateurs (nom, prenom, email, date_naissance, mot_de_passe, role)
-             VALUES (:nom, :prenom, :email, :date_naissance, :mot_de_passe, :role)'
-        );
-        $stmt->execute([
-            ':nom'            => $nom,
-            ':prenom'         => $prenom,
-            ':email'          => $email,
-            ':date_naissance' => $date_naissance,
-            ':mot_de_passe'   => $hash,
-            ':role'           => $role,
-        ]);
+        if ($date_naissance === '') {
+            $errors['date_naissance'] = 'La date de naissance est obligatoire.';
+        } else {
+            $d = DateTime::createFromFormat('Y-m-d', $date_naissance);
+            if (!$d || $d->format('Y-m-d') !== $date_naissance) {
+                $errors['date_naissance'] = 'La date de naissance est invalide.';
+            } elseif ($d > new DateTime()) {
+                $errors['date_naissance'] = 'La date de naissance ne peut pas être dans le futur.';
+            }
+        }
 
-        header('Location: connexion.php?inscription=1');
-        exit;
+        if ($mot_de_passe === '') {
+            $errors['mot_de_passe'] = 'Le mot de passe est obligatoire.';
+        } elseif (strlen($mot_de_passe) < 6) {
+            $errors['mot_de_passe'] = 'Le mot de passe doit contenir au moins 6 caractères.';
+        }
+
+        if ($confirmation === '') {
+            $errors['confirmation'] = 'La confirmation du mot de passe est obligatoire.';
+        } elseif ($mot_de_passe !== '' && $confirmation !== $mot_de_passe) {
+            $errors['confirmation'] = 'Les mots de passe ne correspondent pas.';
+        }
+
+        if (!in_array($role, ['utilisateur', 'administrateur'], true)) {
+            $errors['role'] = 'Veuillez sélectionner un rôle valide.';
+        }
+
+        // Vérifier l'unicité de l'email seulement si le format est déjà valide
+        if (!isset($errors['email'])) {
+            $stmt = $pdo->prepare('SELECT id FROM utilisateurs WHERE email = :email');
+            $stmt->execute([':email' => $email]);
+            if ($stmt->fetch()) {
+                $errors['email'] = 'Un compte existe déjà avec cet email.';
+            }
+        }
+
+        // Insertion
+        if (empty($errors)) {
+            $hash = password_hash($mot_de_passe, PASSWORD_DEFAULT);
+
+            $stmt = $pdo->prepare(
+                'INSERT INTO utilisateurs (nom, prenom, email, date_naissance, mot_de_passe, role)
+                VALUES (:nom, :prenom, :email, :date_naissance, :mot_de_passe, :role)'
+            );
+            $stmt->execute([
+                ':nom'            => $nom,
+                ':prenom'         => $prenom,
+                ':email'          => $email,
+                ':date_naissance' => $date_naissance,
+                ':mot_de_passe'   => $hash,
+                ':role'           => $role,
+            ]);
+
+            header('Location: connexion.php?inscription=1');
+            exit;
+        }
+    }else {
+        $errors['csrf'] = 'Jeton de sécurité invalide, merci de réessayer.';
     }
 }
 ?>
@@ -118,11 +123,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1 class="auth-title">Créer un compte</h1>
         <p class="auth-subtitle">Inscrivez-vous pour passer et suivre vos commandes.</p>
 
-        <?php if (!empty($errors)): ?>
+        <?php if (isset($errors['csrf'])): ?>
+            <div class="alert alert-error"><?= htmlspecialchars($errors['csrf']) ?></div>
+        <?php elseif (!empty($errors)): ?>
             <div class="alert alert-error">Merci de corriger les champs indiqués ci-dessous.</div>
         <?php endif; ?>
 
         <form method="POST" action="inscription.php" novalidate>
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken()) ?>">
             <div class="form-grid">
 
                 <div class="form-group">

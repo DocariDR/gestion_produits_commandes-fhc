@@ -23,81 +23,86 @@ foreach ($produits as $p) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $contact             = trim($_POST['contact'] ?? '');
-    $produit_id          = trim($_POST['produit_id'] ?? '');
-    $quantite_commandee  = trim($_POST['quantite_commandee'] ?? '');
+    if(verifyCsrfToken($_POST['csrf_token'] ?? null)) {
 
-    $old = compact('contact', 'produit_id', 'quantite_commandee');
+        $contact             = trim($_POST['contact'] ?? '');
+        $produit_id          = trim($_POST['produit_id'] ?? '');
+        $quantite_commandee  = trim($_POST['quantite_commandee'] ?? '');
 
-    // Validation 
-    if ($contact === '') {
-        $errors['contact'] = 'Le contact est obligatoire.';
-    } elseif (!ctype_digit($contact)) {
-        $errors['contact'] = 'Le contact ne doit contenir que des chiffres.';
-    }
+        $old = compact('contact', 'produit_id', 'quantite_commandee');
 
-    $produitSelectionne = null;
-    if ($produit_id === '' || !isset($produitsById[$produit_id])) {
-        $errors['produit_id'] = 'Veuillez sélectionner un produit valide.';
-    } else {
-        $produitSelectionne = $produitsById[$produit_id];
-    }
-
-    if ($quantite_commandee === '') {
-        $errors['quantite_commandee'] = 'La quantité est obligatoire.';
-    } elseif (!ctype_digit($quantite_commandee) || (int)$quantite_commandee <= 0) {
-        $errors['quantite_commandee'] = 'La quantité doit être un nombre entier positif.';
-    } elseif ($produitSelectionne !== null && (int)$quantite_commandee > (int)$produitSelectionne['quantite_stock']) {
-        $errors['quantite_commandee'] = 'La quantité demandée dépasse le stock disponible (' . $produitSelectionne['quantite_stock'] . ').';
-    }
-
-    // Insertion si aucune erreur 
-    if (empty($errors)) {
-        $montant_total = (float)$produitSelectionne['prix_unitaire'] * (int)$quantite_commandee;
-
-        $pdo->beginTransaction();
-        try {
-            $stmt = $pdo->prepare(
-                'INSERT INTO commandes (utilisateur_id, contact, produit_id, quantite_commandee, montant_total)
-                 VALUES (:utilisateur_id, :contact, :produit_id, :quantite_commandee, :montant_total)'
-            );
-            $stmt->execute([
-                ':utilisateur_id'     => (int)$_SESSION['user_id'],
-                ':contact'            => $contact,
-                ':produit_id'         => (int)$produit_id,
-                ':quantite_commandee' => (int)$quantite_commandee,
-                ':montant_total'      => $montant_total
-            ]);
-
-            // décrémenter le stock du produit
-            $stmtStock = $pdo->prepare(
-                'UPDATE produits SET quantite_stock = quantite_stock - :qte WHERE id = :id'
-            );
-            $stmtStock->execute([
-                ':qte' => (int)$quantite_commandee,
-                ':id'  => (int)$produit_id,
-            ]);
-
-            $pdo->commit();
-            $success = true;
-
-            // Rafraîchir la liste des produits (stock mis à jour)
-            $produits = $pdo->query('SELECT id, nom_produit, prix_unitaire, quantite_stock FROM produits ORDER BY nom_produit')->fetchAll();
-            $produitsById = [];
-            
-            foreach ($produits as $p) {
-                $produitsById[$p['id']] = $p;
-            }
-
-            $old = [
-                'contact'            => '',
-                'produit_id'         => '',
-                'quantite_commandee' => '',
-            ];
-        } catch (Exception $e) {
-            $pdo->rollBack();
-            $errors['general'] = "Une erreur est survenue lors de l'enregistrement de la commande.";
+        // Validation 
+        if ($contact === '') {
+            $errors['contact'] = 'Le contact est obligatoire.';
+        } elseif (!ctype_digit($contact)) {
+            $errors['contact'] = 'Le contact ne doit contenir que des chiffres.';
         }
+
+        $produitSelectionne = null;
+        if ($produit_id === '' || !isset($produitsById[$produit_id])) {
+            $errors['produit_id'] = 'Veuillez sélectionner un produit valide.';
+        } else {
+            $produitSelectionne = $produitsById[$produit_id];
+        }
+
+        if ($quantite_commandee === '') {
+            $errors['quantite_commandee'] = 'La quantité est obligatoire.';
+        } elseif (!ctype_digit($quantite_commandee) || (int)$quantite_commandee <= 0) {
+            $errors['quantite_commandee'] = 'La quantité doit être un nombre entier positif.';
+        } elseif ($produitSelectionne !== null && (int)$quantite_commandee > (int)$produitSelectionne['quantite_stock']) {
+            $errors['quantite_commandee'] = 'La quantité demandée dépasse le stock disponible (' . $produitSelectionne['quantite_stock'] . ').';
+        }
+
+        // Insertion si aucune erreur 
+        if (empty($errors)) {
+            $montant_total = (float)$produitSelectionne['prix_unitaire'] * (int)$quantite_commandee;
+
+            $pdo->beginTransaction();
+            try {
+                $stmt = $pdo->prepare(
+                    'INSERT INTO commandes (utilisateur_id, contact, produit_id, quantite_commandee, montant_total)
+                    VALUES (:utilisateur_id, :contact, :produit_id, :quantite_commandee, :montant_total)'
+                );
+                $stmt->execute([
+                    ':utilisateur_id'     => (int)$_SESSION['user_id'],
+                    ':contact'            => $contact,
+                    ':produit_id'         => (int)$produit_id,
+                    ':quantite_commandee' => (int)$quantite_commandee,
+                    ':montant_total'      => $montant_total
+                ]);
+
+                // décrémenter le stock du produit
+                $stmtStock = $pdo->prepare(
+                    'UPDATE produits SET quantite_stock = quantite_stock - :qte WHERE id = :id'
+                );
+                $stmtStock->execute([
+                    ':qte' => (int)$quantite_commandee,
+                    ':id'  => (int)$produit_id,
+                ]);
+
+                $pdo->commit();
+                $success = true;
+
+                // Rafraîchir la liste des produits (stock mis à jour)
+                $produits = $pdo->query('SELECT id, nom_produit, prix_unitaire, quantite_stock FROM produits ORDER BY nom_produit')->fetchAll();
+                $produitsById = [];
+                
+                foreach ($produits as $p) {
+                    $produitsById[$p['id']] = $p;
+                }
+
+                $old = [
+                    'contact'            => '',
+                    'produit_id'         => '',
+                    'quantite_commandee' => '',
+                ];
+            } catch (Exception $e) {
+                $pdo->rollBack();
+                $errors['general'] = "Une erreur est survenue lors de l'enregistrement de la commande.";
+            }
+        }
+    }else {
+        $errors['csrf'] = 'Jeton de sécurité invalide, merci de réessayer.';
     }
 }
 
@@ -208,6 +213,7 @@ $produitsJson = json_encode(array_map(function ($p) {
     
             <?php if (isAdmin()): ?>
                 <form method="GET" action="commandes.php" class="filter-bar">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken()) ?>">
                     <div class="form-group">
                         <label for="mois">Filtrer par mois</label>
                         <select id="mois" name="mois" onchange="this.form.date_debut.value='';this.form.date_fin.value='';this.form.submit()">
@@ -298,7 +304,9 @@ $produitsJson = json_encode(array_map(function ($p) {
         <div class="card">
             <h2>Enregistrement d'une commande</h2>
     
-            <?php if (isset($errors['general'])): ?>
+            <?php if (isset($errors['csrf'])): ?>
+                <div class="alert alert-error"><?= htmlspecialchars($errors['csrf']) ?></div>
+            <?php elseif (isset($errors['general'])): ?>
                 <div class="alert alert-error"><?= $errors['general'] ?></div>
             <?php elseif (!empty($errors)): ?>
                 <div class="alert alert-error">Merci de corriger les champs indiqués ci-dessous.</div>
@@ -316,6 +324,7 @@ $produitsJson = json_encode(array_map(function ($p) {
             <?php else: ?>
     
             <form method="POST" action="commandes.php" id="formCommande" novalidate>
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(csrfToken()) ?>">
                 <div class="form-grid">
     
                     <div class="form-group full">
