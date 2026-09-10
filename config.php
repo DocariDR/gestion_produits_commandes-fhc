@@ -16,5 +16,6 @@ try {
         ]
     );
 } catch (PDOException $e) {
-    die('Erreur de connexion à la base de données : ' . htmlspecialchars($e->getMessage()));
+    error_log('Erreur DB : ' . $e->getMessage());
+    die('Une erreur est survenue. Merci de réessayer plus tard.');
 }
