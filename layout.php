@@ -24,24 +24,30 @@ function renderHeader(string $active = ''): void
                     <a href="index.php" class="<?= $active === 'accueil' ? 'active' : '' ?>">Accueil</a>
                     <a href="a-propos.php" class="<?= $active === 'apropos' ? 'active' : '' ?>">À propos</a>
                     <a href="contact.php" class="<?= $active === 'contact' ? 'active' : '' ?>">Contact</a>
-                    <?php if ($admin): ?>
-                        <a href="produits.php" class="<?= $active === 'produits' ? 'active' : '' ?>">Gestion produits</a>
-                        <a href="commandes.php" class="<?= $active === 'commandes' ? 'active' : '' ?>">Gestion commandes</a>
-                    <?php endif; ?>
-                    <?php if ($loggedIn): ?>
-                        <a href="profil.php" class="<?= $active === 'profil' ? 'active' : '' ?>">Mon profil</a>
-                    <?php else: ?>
+                    <?php if (!$loggedIn): ?>
                         <a href="connexion.php" class="<?= $active === 'connexion' ? 'active' : '' ?>">Connexion</a>
                         <a href="inscription.php" class="<?= $active === 'inscription' ? 'active' : '' ?>">Inscription</a>
                     <?php endif; ?>
                 </nav>
+
                 <?php if ($loggedIn): ?>
-                    <div class="user-info">
-                        <span>Bonjour, <?= htmlspecialchars($_SESSION['prenom']) ?>
-                            <span class="role-badge"><?= $admin ? 'Administrateur' : 'Utilisateur' ?></span>
+                <div class="account-menu" id="accountMenu">
+                    <button type="button" class="account-trigger" id="accountTrigger" aria-haspopup="true" aria-expanded="false">
+                        Bonjour, <?= htmlspecialchars($_SESSION['prenom']) ?>
+                        <span class="role-badge account-role-badge">
+                            <?= $admin ? 'Administrateur' : 'Utilisateur' ?>
+                            <span class="account-caret">&#9662;</span>
                         </span>
+                    </button>
+                    <div class="account-dropdown" id="accountDropdown">
+                        <a href="profil.php" class="<?= $active === 'profil' ? 'active' : '' ?>">Mon profil</a>
+                        <?php if ($admin): ?>
+                            <a href="produits.php" class="<?= $active === 'produits' ? 'active' : '' ?>">Gestion produits</a>
+                            <a href="commandes.php" class="<?= $active === 'commandes' ? 'active' : '' ?>">Gestion commandes</a>
+                        <?php endif; ?>
                         <a href="deconnexion.php" class="logout-link">Déconnexion</a>
                     </div>
+                </div>
                 <?php endif; ?>
             </div>
         </div>

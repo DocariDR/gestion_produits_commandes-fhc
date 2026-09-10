@@ -49,6 +49,24 @@ if (hamburgerBtn && navWrapper) {
     });
 }
 
+const accountTrigger = document.getElementById('accountTrigger');
+const accountDropdown = document.getElementById('accountDropdown');
+
+if (accountTrigger && accountDropdown) {
+    accountTrigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        const isOpen = accountDropdown.classList.toggle('open');
+        accountTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!accountDropdown.contains(e.target) && !accountTrigger.contains(e.target)) {
+            accountDropdown.classList.remove('open');
+            accountTrigger.setAttribute('aria-expanded', 'false');
+        }
+    });
+}
+
 /* Modale de commande - page d'accueil (catalogue e-commerce)     */
 
 (function () {
