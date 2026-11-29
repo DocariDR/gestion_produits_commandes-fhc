@@ -36,14 +36,14 @@ $produits = $stmt->fetchAll();
 
 <main>
     <section class="hero">
-        <div class="content-wrapper">
+        <div class="content-wrapper hero-content">
             <h1>Bienvenue sur iTech</h1>
-            <p>Votre destination pour des produits de qualité.</p>
+            <p>Votre destination pour des produits informatiques de qualité, au meilleur prix.</p>
+            <a href="#catalogue" class="btn-commander hero-cta">Découvrir le catalogue</a>
         </div>
-        <div></div>
     </section>
-    
-    <section class="catalogue-section">
+
+    <section class="catalogue-section" id="catalogue">
         <div class="content-wrapper">
             <h2>Catalogue de produits</h2>
             <?php if (count($produits) === 0): ?>
