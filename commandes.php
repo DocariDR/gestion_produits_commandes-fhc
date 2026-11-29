@@ -21,6 +21,8 @@ foreach ($produits as $p) {
     $produitsById[$p['id']] = $p;
 }
 
+class StockInsuffisantException extends Exception {}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if(verifyCsrfToken($_POST['csrf_token'] ?? null)) {
@@ -59,6 +61,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $pdo->beginTransaction();
             try {
+                // Verrou sur la ligne du produit : relecture du stock après verrouillage
+                $stmtVerrou = $pdo->prepare('SELECT quantite_stock FROM produits WHERE id = :id FOR UPDATE');
+                $stmtVerrou->execute([':id' => (int)$produit_id]);
+                $stockActuel = (int)$stmtVerrou->fetchColumn();
+
+                if ((int)$quantite_commandee > $stockActuel) {
+                    throw new StockInsuffisantException('stock');
+                }
+
                 $stmt = $pdo->prepare(
                     'INSERT INTO commandes (utilisateur_id, contact, produit_id, quantite_commandee, montant_total)
                     VALUES (:utilisateur_id, :contact, :produit_id, :quantite_commandee, :montant_total)'
@@ -96,6 +107,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'produit_id'         => '',
                     'quantite_commandee' => '',
                 ];
+            } catch (StockInsuffisantException $e) {
+                $pdo->rollBack();
+                $errors['quantite_commandee'] = 'La quantité demandée dépasse le stock disponible (' . $stockActuel . ').';
             } catch (Exception $e) {
                 $pdo->rollBack();
                 $errors['general'] = "Une erreur est survenue lors de l'enregistrement de la commande.";

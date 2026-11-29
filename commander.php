@@ -73,6 +73,21 @@ $montant_total = $quantite * (float)$produit['prix_unitaire'];
 try {
     $pdo->beginTransaction();
 
+    // Verrou sur la ligne du produit : une commande simultanée attend ici,
+    // puis le stock est relu après verrouillage (évite la survente).
+    $stmtVerrou = $pdo->prepare('SELECT quantite_stock FROM produits WHERE id = :id FOR UPDATE');
+    $stmtVerrou->execute([':id' => $produit_id]);
+    $stockActuel = (int)$stmtVerrou->fetchColumn();
+
+    if ($quantite > $stockActuel) {
+        $pdo->rollBack();
+        echo json_encode([
+            'success' => false,
+            'message' => 'La quantité demandée dépasse le stock disponible (' . $stockActuel . ').',
+        ]);
+        exit;
+    }
+
     $stmt = $pdo->prepare(
         'INSERT INTO commandes (utilisateur_id, contact, produit_id, quantite_commandee, montant_total)
          VALUES (:utilisateur_id, :contact, :produit_id, :quantite_commandee, :montant_total)'
@@ -99,5 +114,5 @@ try {
 echo json_encode([
     'success'       => true,
     'message'       => 'Votre commande a été enregistrée avec succès !',
-    'nouveau_stock' => (int)$produit['quantite_stock'] - $quantite,
+    'nouveau_stock' => $stockActuel - $quantite,
 ]);
