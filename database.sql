@@ -18,14 +18,12 @@ CREATE TABLE IF NOT EXISTS utilisateurs (
 CREATE TABLE IF NOT EXISTS produits (
     id               INT AUTO_INCREMENT PRIMARY KEY,
     nom_produit      VARCHAR(150)   NOT NULL,
+    description      TEXT           NULL,
     quantite_stock   INT            NOT NULL DEFAULT 0,
     prix_unitaire    DECIMAL(12,2)  NOT NULL DEFAULT 0,
     nom_fournisseur  VARCHAR(150)   NOT NULL,
     image_url        VARCHAR(255)   NULL
 ) ENGINE=InnoDB;
-
--- Si la table produits existait déjà sans la colonne image_url :
--- ALTER TABLE produits ADD COLUMN IF NOT EXISTS image_url VARCHAR(255) NULL AFTER nom_fournisseur;
 
 -- Table des commandes
 CREATE TABLE IF NOT EXISTS commandes (
