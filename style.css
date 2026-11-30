@@ -177,6 +177,46 @@ main {
     background-color: #eaf3fb;
 }
 
+/* ------------------------------------------------------------ */
+/* Bandeau de réassurance                                         */
+/* ------------------------------------------------------------ */
+
+.reassurance-bar {
+    background-color: #fff;
+    border-bottom: 1px solid #e5e8ec;
+    padding: 20px 40px;
+}
+
+.reassurance-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.reassurance-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reassurance-icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+}
+
+.reassurance-title {
+    margin: 0;
+    font-weight: 700;
+    color: #2c3e50;
+    font-size: 0.95rem;
+}
+
+.reassurance-text {
+    margin: 0;
+    color: #7f8c8d;
+    font-size: 0.85rem;
+}
+
 .intro {
     color: #566573;
     margin-bottom: 25px;

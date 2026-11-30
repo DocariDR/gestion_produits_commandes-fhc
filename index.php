@@ -43,6 +43,39 @@ $produits = $stmt->fetchAll();
         </div>
     </section>
 
+    <section class="reassurance-bar">
+        <div class="content-wrapper reassurance-grid">
+            <div class="reassurance-item">
+                <span class="reassurance-icon" aria-hidden="true"></span>
+                <div>
+                    <p class="reassurance-title">Livraison rapide</p>
+                    <p class="reassurance-text">Partout au pays</p>
+                </div>
+            </div>
+            <div class="reassurance-item">
+                <span class="reassurance-icon" aria-hidden="true"></span>
+                <div>
+                    <p class="reassurance-title">Paiement sécurisé</p>
+                    <p class="reassurance-text">Transactions protégées</p>
+                </div>
+            </div>
+            <div class="reassurance-item">
+                <span class="reassurance-icon" aria-hidden="true"></span>
+                <div>
+                    <p class="reassurance-title">Garantie constructeur</p>
+                    <p class="reassurance-text">Sur tous les produits</p>
+                </div>
+            </div>
+            <div class="reassurance-item">
+                <span class="reassurance-icon" aria-hidden="true"></span>
+                <div>
+                    <p class="reassurance-title">Service client 7j/7</p>
+                    <p class="reassurance-text">Une équipe à votre écoute</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section class="catalogue-section" id="catalogue">
         <div class="content-wrapper">
             <h2>Catalogue de produits</h2>
@@ -111,6 +144,7 @@ $produits = $stmt->fetchAll();
             </nav>
         <?php endif; ?>
     </section>
+
 </main>
 
 <!-- Modale de commande (utilisateur connecté) -->
