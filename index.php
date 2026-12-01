@@ -76,6 +76,17 @@ $produits = $stmt->fetchAll();
         </div>
     </section>
 
+    <section class="promo-banner">
+        <div class="content-wrapper promo-banner-inner">
+            <div>
+                <p class="promo-tag">Offre limitée</p>
+                <h2 class="promo-title">Jusqu'à -20% sur une sélection d'ordinateurs portables</h2>
+                <p class="promo-text">Profitez de nos prix réduits tant que les stocks durent.</p>
+            </div>
+            <a href="#catalogue" class="btn-commander promo-cta">Voir les offres</a>
+        </div>
+    </section>
+
     <section class="catalogue-section" id="catalogue">
         <div class="content-wrapper">
             <h2>Catalogue de produits</h2>

@@ -217,6 +217,52 @@ main {
     font-size: 0.85rem;
 }
 
+/* ------------------------------------------------------------ */
+/* Bannière promotionnelle                                        */
+/* ------------------------------------------------------------ */
+
+.promo-banner {
+    background-color: #eaf3fb;
+    padding: 30px 40px;
+    margin-top: 20px;
+}
+
+.promo-banner-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.promo-tag {
+    display: inline-block;
+    margin: 0 0 8px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background-color: #3498db;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.promo-title {
+    margin: 0 0 6px;
+    color: #1b4f72;
+    font-size: 1.4rem;
+}
+
+.promo-text {
+    margin: 0;
+    color: #566573;
+}
+
+.promo-cta {
+    flex-shrink: 0;
+}
+
 .intro {
     color: #566573;
     margin-bottom: 25px;
