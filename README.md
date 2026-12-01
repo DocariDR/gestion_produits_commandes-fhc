@@ -14,7 +14,8 @@ Site marchand PHP (« iTech ») avec catalogue de produits, prise de commande, a
 
 - Authentification complète (inscription, connexion, déconnexion)
 - Gestion des sessions avec régénération d'ID à la connexion
-- Page d'accueil avec catalogue de produits paginé et commande directe (modale AJAX)
+- Page d'accueil « vitrine » : bandeau d'accroche, réassurance, promotion, avis clients
+- Catalogue de produits paginé avec commande directe (modale AJAX)
 - Page « À propos » et formulaire de contact (messages enregistrés en base)
 - Espace « Mon profil » : informations du compte, historique des commandes, et pour l'administrateur, les messages de contact reçus - chaque liste dispose de sa propre pagination indépendante
 - Gestion des produits (réservée à l'administrateur) : ajout, consultation du stock, liste paginée
@@ -86,7 +87,6 @@ gestion_produits_commandes/
 
 ## Roadmap
 
-- [ ] Revérifier le stock disponible au moment de la décrémentation (éviter une condition de concurrence), sur `commandes.php` et `commander.php`
 - [ ] Ajouter des tests automatisés
 - [ ] Étendre la gestion des produits (modification, suppression)
 
