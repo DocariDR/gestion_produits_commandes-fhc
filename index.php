@@ -156,6 +156,28 @@ $produits = $stmt->fetchAll();
         <?php endif; ?>
     </section>
 
+    <section class="testimonials-section">
+        <div class="content-wrapper">
+            <h2 class="testimonials-title">Ce que disent nos clients</h2>
+            <div class="testimonials-grid">
+                <article class="testimonial-card">
+                    <div class="testimonial-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="testimonial-text">« Commande livrée en 48h, l'ordinateur portable correspond exactement à la description. Je recommande ! »</p>
+                    <p class="testimonial-author">Awa K., cliente vérifiée</p>
+                </article>
+                <article class="testimonial-card">
+                    <div class="testimonial-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="testimonial-text">« Très bon rapport qualité-prix et service client réactif quand j'ai eu une question sur ma commande. »</p>
+                    <p class="testimonial-author">Moussa D., client vérifié</p>
+                </article>
+                <article class="testimonial-card">
+                    <div class="testimonial-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+                    <p class="testimonial-text">« Site simple à utiliser, commande passée en quelques clics. Le suivi de commande pourrait être ajouté. »</p>
+                    <p class="testimonial-author">Fatou S., cliente vérifiée</p>
+                </article>
+            </div>
+        </div>
+    </section>
 </main>
 
 <!-- Modale de commande (utilisateur connecté) -->
