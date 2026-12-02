@@ -1,7 +1,6 @@
 <?php
 require_once 'auth.php';
 require_once 'config.php';
-require_once 'layout.php';
 
 $errors  = [];
 $success = false;
@@ -62,18 +61,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Contact - iTech</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
-<body>
-
-<?php renderHeader('contact'); ?>
+<?php
+$pageTitle  = 'Contact - iTech';
+$active     = 'contact';
+$bodyClass  = '';
+$withNav    = true;
+$withScript = true;
+require __DIR__ . '/includes/header.php';
+?>
 
 <main>
     <div class="content-wrapper">
@@ -134,5 +129,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 </main>
 
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>

@@ -55,16 +55,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Connexion</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body class="auth-body">
-
+<?php
+$pageTitle  = 'Connexion';
+$active     = '';
+$bodyClass  = 'auth-body';
+$withNav    = false;
+$withScript = false;
+require __DIR__ . '/includes/header.php';
+?>
 <div class="auth-wrapper">
     <div class="auth-card">
         <h1 class="auth-title">Connexion</h1>
@@ -108,5 +106,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 </div>
 
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>

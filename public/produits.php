@@ -1,7 +1,6 @@
 <?php
 require_once 'auth.php';
 require_once 'config.php';
-require_once 'layout.php';
 
 requireAdmin();
 
@@ -97,18 +96,14 @@ $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 $stmt->execute();
 $produits = $stmt->fetchAll();
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gestion du stock de produits</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-</head>
-<body>
-
-<?php renderHeader('produits'); ?>
+<?php
+$pageTitle  = 'Gestion du stock de produits';
+$active     = 'produits';
+$bodyClass  = '';
+$withNav    = true;
+$withScript = true;
+require __DIR__ . '/includes/header.php';
+?>
 
 <main>
     <div class="content-wrapper">
@@ -236,5 +231,4 @@ $produits = $stmt->fetchAll();
     </div>
 </main>
 
-</body>
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>
