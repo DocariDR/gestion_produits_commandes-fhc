@@ -1,14 +1,15 @@
 <?php
-    $db_host = 'localhost';
-    $db_name = 'gestion_commandes';
-    $db_user = 'root';
-    $db_pass = '';
+/**
+ * Connexion PDO partagée par toutes les pages.
+ * Les paramètres sont lus dans config/config.php.
+ */
+$config = require __DIR__ . '/../config/config.php';
 
 try {
     $pdo = new PDO(
-        "mysql:host={$db_host};dbname={$db_name};charset=utf8mb4",
-        $db_user,
-        $db_pass,
+        "mysql:host={$config['db_host']};dbname={$config['db_name']};charset=utf8mb4",
+        $config['db_user'],
+        $config['db_pass'],
         [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
