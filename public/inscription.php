@@ -1,5 +1,5 @@
 <?php
-require_once 'auth.php';
+require_once 'includes/auth.php';
 require_once 'includes/database.php';
 
 // Si déjà connecté, pas besoin de se réinscrire

@@ -1,13 +1,13 @@
 <?php
-require_once 'auth.php';
+require_once 'includes/auth.php';
 require_once 'includes/database.php';
-?>
-<?php
+
 $pageTitle  = 'À propos - iTech';
 $active     = 'apropos';
 $bodyClass  = '';
 $withNav    = true;
 $withScript = true;
+
 require __DIR__ . '/includes/header.php';
 ?>
 

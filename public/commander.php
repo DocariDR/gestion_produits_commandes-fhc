@@ -1,5 +1,5 @@
 <?php
-require_once 'auth.php';
+require_once 'includes/auth.php';
 require_once 'includes/database.php';
 
 header('Content-Type: application/json; charset=utf-8');
