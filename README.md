@@ -41,22 +41,32 @@ Site marchand PHP (« iTech ») avec catalogue de produits, prise de commande, a
 
 ```
 gestion_produits_commandes/
-├── auth.php           # Session, contrôle d'accès, jeton CSRF
-├── config.php         # Connexion PDO à la base de données
-├── layout.php         # En-tête, navigation et menu hamburger communs
-├── index.php          # Accueil : catalogue paginé et commande directe
-├── a-propos.php       # Page « À propos »
-├── contact.php        # Formulaire de contact
-├── connexion.php      # Page de connexion
-├── inscription.php    # Page d'inscription
-├── deconnexion.php    # Déconnexion / destruction de session
-├── profil.php         # Espace personnel : infos, commandes, messages (admin)
-├── produits.php       # Gestion des produits (admin), liste paginée
-├── commandes.php      # Formulaire de commande, historique filtré et paginé
-├── commander.php      # Endpoint AJAX pour la commande depuis le catalogue
-├── style.css
-├── script.js           # Calcul du prix, modales, menu hamburger
-├── database.sql        # Script de création de la base de données
+├── public/                    # Racine du serveur web : seul dossier accessible
+│   ├── index.php              # Accueil : vitrine et catalogue paginé
+│   ├── produits.php           # Gestion des produits (admin)
+│   ├── commandes.php          # Formulaire de commande et historique (filtré, paginé)
+│   ├── commander.php          # Endpoint AJAX de commande depuis le catalogue
+│   ├── connexion.php          # Connexion
+│   ├── inscription.php        # Inscription
+│   ├── deconnexion.php        # Déconnexion
+│   ├── profil.php             # Espace personnel : infos, commandes, messages (admin)
+│   ├── contact.php            # Formulaire de contact
+│   ├── a-propos.php           # Page « À propos »
+│   └── assets/
+│       ├── style.css
+│       └── script.js          # Calcul du prix, modales, menu hamburger
+├── config/
+│   ├── config.php             # Identifiants de la base (local, non versionné)
+│   └── config.example.php     # Modèle de configuration, sans mot de passe
+├── includes/                  # Code partagé, jamais accessible depuis le navigateur
+│   ├── auth.php               # Session, contrôle d'accès, jeton CSRF
+│   ├── database.php           # Connexion PDO
+│   ├── header.php             # <head>, navigation et menu compte
+│   └── footer.php             # Fin de page
+├── database/
+│   ├── schema.sql             # Création de la base et des tables
+│   └── seed.sql               # Données de démonstration (optionnel)
+├── LICENSE
 └── README.md
 ```
 
@@ -72,14 +82,18 @@ gestion_produits_commandes/
    ```bash
    git clone https://github.com/DocariDR/gestion_produits_commandes-fhc.git
    ```
-2. Importer la base de données :
+2. Créer la base de données :
    ```bash
-   mysql -u root -p < database.sql
+   mysql -u root -p < database/schema.sql
+   mysql -u root -p < database/seed.sql     # facultatif : données de démonstration
    ```
-3. Adapter les identifiants de connexion dans `config.php` si nécessaire.
-4. Lancer le serveur PHP intégré depuis le dossier du projet :
+3. Créer le fichier de configuration à partir du modèle, puis y renseigner les identifiants de la base :
    ```bash
-   php -S localhost:8000
+   cp config/config.example.php config/config.php
+   ```
+4. Lancer le serveur PHP intégré en pointant sur le dossier `public/` :
+   ```bash
+   php -S localhost:8000 -t public
    ```
 5. Ouvrir `http://localhost:8000` dans le navigateur.
 
