@@ -24,9 +24,9 @@ $admin    = isAdmin();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($pageTitle) ?></title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="assets/style.css">
     <?php if ($withScript): ?>
-    <script src="script.js" defer></script>
+    <script src="assets/script.js" defer></script>
     <?php endif; ?>
 </head>
 <body<?= $bodyClass !== '' ? ' class="' . htmlspecialchars($bodyClass) . '"' : '' ?>>

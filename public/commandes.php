@@ -1,6 +1,6 @@
 <?php
-require_once 'includes/auth.php';
-require_once 'includes/database.php';
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/database.php';
 
 requireLogin();
 
@@ -207,7 +207,7 @@ $active     = 'commandes';
 $bodyClass  = '';
 $withNav    = true;
 $withScript = true;
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <main>
@@ -395,4 +395,4 @@ require __DIR__ . '/includes/header.php';
     // Données produits transmises par PHP pour le calcul dynamique
     const produits = <?= $produitsJson ?: '[]' ?>;
 </script>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -1,6 +1,6 @@
 <?php
-require_once 'includes/auth.php';
-require_once 'includes/database.php';
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/database.php';
 
 requireLogin();
 
@@ -100,7 +100,7 @@ $active     = 'profil';
 $bodyClass  = '';
 $withNav    = true;
 $withScript = true;
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 
 <main>
@@ -229,4 +229,4 @@ require __DIR__ . '/includes/header.php';
     </div>
 </main>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

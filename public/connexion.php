@@ -1,6 +1,6 @@
 <?php
-require_once 'includes/auth.php';
-require_once 'includes/database.php';
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/database.php';
 
 // Si déjà connecté, on redirige directement
 if (isLoggedIn()) {
@@ -61,8 +61,9 @@ $active     = '';
 $bodyClass  = 'auth-body';
 $withNav    = false;
 $withScript = false;
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
+
 <div class="auth-wrapper">
     <div class="auth-card">
         <h1 class="auth-title">Connexion</h1>
@@ -106,4 +107,4 @@ require __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
