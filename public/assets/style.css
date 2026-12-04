@@ -158,11 +158,15 @@ header .site-title {
     order: 3;
 }
 
+.hamburger:hover {
+    background: none;
+}
+
 .hamburger span {
     display: block;
     height: 3px;
     width: 100%;
-    background-color: #fff;
+    background-color: var(--dark-text);
     border-radius: 2px;
     transition: transform 0.2s, opacity 0.2s;
 }
@@ -179,18 +183,20 @@ header .site-title {
     transform: translateY(-8.5px) rotate(-45deg);
 }
 
-nav {
+.nav-wrapper nav {
     display: flex;
     align-items: center;
+    gap: 4px;
 }
 
-nav a {
-    color: #ecf0f1;
+.nav-wrapper nav a {
+    color: var(--dark-muted);
     text-decoration: none;
-    margin-right: 20px;
-    font-weight: 600;
-    border-bottom: 2px solid transparent;
-    padding-bottom: 4px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: var(--radius-pill);
+    transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 nav a:hover,
@@ -204,27 +210,27 @@ nav a.active {
     align-items: center;
     gap: 14px;
     font-size: 0.9rem;
-    color: #ecf0f1;
+    color: var(--dark-text);
 }
 
 .role-badge {
     display: inline-block;
     margin-left: 6px;
-    padding: 2px 9px;
-    border-radius: 999px;
-    background-color: rgba(52, 152, 219, 0.25);
-    border: 1px solid #3498db;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     font-size: 0.75rem;
-    font-weight: 600;
-    color: #ecf0f1;
+    font-weight: 500;
+    color: var(--dark-text);
 }
 
 .logout-link {
-    color: #ecf0f1;
+    color: var(--dark-text);
     background-color: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.25);
     padding: 6px 14px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.85rem;
