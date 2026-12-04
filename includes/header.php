@@ -62,7 +62,7 @@ $admin    = isAdmin();
                 <a href="contact.php" class="<?= $active === 'contact' ? 'active' : '' ?>">Contact</a>
                 <?php if (!$loggedIn): ?>
                     <a href="connexion.php" class="<?= $active === 'connexion' ? 'active' : '' ?>">Connexion</a>
-                    <a href="inscription.php" class="<?= $active === 'inscription' ? 'active' : '' ?>">Inscription</a>
+                    <a href="inscription.php" class="nav-cta <?= $active === 'inscription' ? 'active' : '' ?>">Inscription</a>
                 <?php endif; ?>
             </nav>
 
