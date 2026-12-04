@@ -34,7 +34,12 @@ $admin    = isAdmin();
 <?php if ($withNav): ?>
 <header>
     <div class="content-wrapper">
-        <div class="site-title"><a href="index.php"><strong>iTech</strong></a></div>
+        <div class="site-title">
+            <a href="index.php">
+                <img class="site-logo" src="assets/img/logo.svg" alt="" width="32" height="32">
+                <span class="site-name">iTech</span>
+            </a>
+        </div>
 
         <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navWrapper">
             <span></span>
