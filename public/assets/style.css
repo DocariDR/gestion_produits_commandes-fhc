@@ -352,12 +352,13 @@ header .site-title {
 
 /* ============================================================ */
 /* Bannière promotionnelle                                        */
-/* ------------------------------------------------------------ */
+/* ============================================================ */
 
 .promo-banner {
-    background-color: #eaf3fb;
+    background-color: var(--accent-soft);
+    border-radius: var(--radius-lg);
     padding: 30px 40px;
-    margin-top: 20px;
+    margin-top: 24px;
 }
 
 .promo-banner-inner {
@@ -370,35 +371,36 @@ header .site-title {
 
 .promo-tag {
     display: inline-block;
-    margin: 0 0 8px;
-    padding: 3px 12px;
-    border-radius: 999px;
-    background-color: #3498db;
+    margin: 0 0 10px;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    background-color: var(--dark);
     color: #fff;
-    font-size: 0.75rem;
-    font-weight: 700;
+    font-size: 0.72rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.06em;
 }
 
 .promo-title {
     margin: 0 0 6px;
-    color: #1b4f72;
-    font-size: 1.4rem;
+    color: var(--text);
+    font-size: 1.45rem;
+    font-weight: 700;
 }
 
 .promo-text {
     margin: 0;
-    color: #566573;
+    color: var(--text-muted);
 }
 
 .promo-cta {
     flex-shrink: 0;
 }
 
-/* ------------------------------------------------------------ */
+/* ============================================================ */
 /* Avis clients                                                   */
-/* ------------------------------------------------------------ */
+/* ============================================================ */
 
 .testimonials-section {
     margin-top: 40px;
@@ -406,48 +408,52 @@ header .site-title {
 
 .testimonials-title {
     margin: 0 0 20px;
-    font-size: 1.25rem;
-    color: #2c3e50;
-    border-bottom: 1px solid #e5e8ec;
-    padding-bottom: 10px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
 }
 
 .testimonials-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 20px;
+    gap: 16px;
 }
 
 .testimonial-card {
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
 }
 
 .testimonial-stars {
-    color: #f39c12;
+    color: var(--star);
     font-size: 1rem;
+    letter-spacing: 2px;
     margin-bottom: 10px;
 }
 
 .testimonial-text {
     margin: 0 0 14px;
-    color: #445566;
-    font-size: 0.92rem;
-    line-height: 1.5;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.6;
 }
 
 .testimonial-author {
     margin: 0;
     font-weight: 600;
-    color: #2c3e50;
+    color: var(--text);
     font-size: 0.85rem;
 }
 
 @media (max-width: 640px) {
     .hero {
-        padding: 40px 20px;
+        padding: 48px 20px;
+    }
+
+    .promo-banner {
+        padding: 24px 20px;
     }
 
     .promo-banner-inner {
