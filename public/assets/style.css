@@ -298,45 +298,59 @@ header .site-title {
 
 /* ============================================================ */
 /* Bandeau de réassurance                                         */
-/* ------------------------------------------------------------ */
+/* ============================================================ */
 
 .reassurance-bar {
-    background-color: #fff;
-    border-bottom: 1px solid #e5e8ec;
-    padding: 20px 40px;
+    padding: 24px 0 0;
 }
 
 .reassurance-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
+    gap: 14px;
 }
 
 .reassurance-item {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
 }
 
 .reassurance-icon {
-    font-size: 1.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-color: var(--accent-soft);
+    color: var(--accent-strong);
+}
+
+.reassurance-icon svg {
+    width: 22px;
+    height: 22px;
 }
 
 .reassurance-title {
     margin: 0;
-    font-weight: 700;
-    color: #2c3e50;
+    font-weight: 600;
+    color: var(--text);
     font-size: 0.95rem;
 }
 
 .reassurance-text {
     margin: 0;
-    color: #7f8c8d;
+    color: var(--text-muted);
     font-size: 0.85rem;
 }
 
-/* ------------------------------------------------------------ */
+/* ============================================================ */
 /* Bannière promotionnelle                                        */
 /* ------------------------------------------------------------ */
 
