@@ -117,6 +117,7 @@ require __DIR__ . '/../includes/header.php';
                             <?php endif; ?>
                         </div>
                         <div class="product-body">
+                            <p class="product-supplier"><?= htmlspecialchars($p['nom_fournisseur']) ?></p>
                             <h3 class="product-name"><?= htmlspecialchars($p['nom_produit']) ?></h3>
                             <p class="product-price"><?= number_format((float)$p['prix_unitaire'], 0, ',', ' ') ?> F CFA</p>
                             <p class="product-stock <?= $rupture ? 'stock-out' : '' ?>">
