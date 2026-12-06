@@ -764,14 +764,18 @@ tfoot td {
     }
 }
 
-/* Modale de confirmation */
+/* ============================================================ */
+/* Modales                                                        */
+/* ============================================================ */
+
 .modal-overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(24, 24, 27, 0.55);
     align-items: center;
     justify-content: center;
+    padding: 16px;
     z-index: 1000;
 }
 
@@ -780,24 +784,31 @@ tfoot td {
 }
 
 .modal-box {
-    background: #fff;
-    border-radius: 10px;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
     padding: 30px 35px;
     max-width: 380px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow-lg);
 }
 
 .modal-box .icon {
-    font-size: 2.5rem;
-    color: #27ae60;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--success-soft);
+    font-size: 1.8rem;
+    color: var(--success);
     margin-bottom: 10px;
 }
 
 .modal-box p {
     margin: 10px 0 20px;
     font-size: 1rem;
-    color: #2c3e50;
+    color: var(--text);
 }
 
 .modal-box button {
