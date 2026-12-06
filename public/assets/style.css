@@ -1,8 +1,3 @@
-/* ============================================================ */
-/* Variables du thème                                             */
-/* Modifier une couleur ici la change sur tout le site.          */
-/* ============================================================ */
-
 :root {
     /* Fonds et surfaces */
     --bg: #fafaf9;
@@ -916,16 +911,18 @@ tfoot td {
     }
 }
 
-/* Barre de filtre des commandes (administrateur) */
+/* ============================================================ */
+/* Barre de filtre des commandes (administrateur)                 */
+/* ============================================================ */
 
 .filter-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     gap: 16px;
-    background-color: #f8f9fb;
-    border: 1px solid #e5e8ec;
-    border-radius: 8px;
+    background-color: var(--surface-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     padding: 16px 18px;
     margin-bottom: 20px;
 }
@@ -939,11 +936,11 @@ tfoot td {
 }
 
 .btn-filter {
-    background-color: #3498db;
+    background-color: var(--dark);
     color: #fff;
     border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
+    padding: 11px 20px;
+    border-radius: var(--radius-sm);
     font-weight: 600;
     font-size: 0.9rem;
     cursor: pointer;
@@ -951,12 +948,12 @@ tfoot td {
 }
 
 .btn-filter:hover {
-    background-color: #2980b9;
+    background-color: var(--dark-soft);
 }
 
 .btn-reset {
     align-self: center;
-    color: #c0392b;
+    color: var(--danger);
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 600;
