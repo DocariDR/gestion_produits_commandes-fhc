@@ -1,3 +1,8 @@
+/* ============================================================ */
+/* Variables du thème                                             */
+/* Modifier une couleur ici la change sur tout le site.          */
+/* ============================================================ */
+
 :root {
     /* Fonds et surfaces */
     --bg: #fafaf9;
@@ -822,45 +827,51 @@ tfoot td {
     }
 }
 
-/* Pages d'authentification (connexion / inscription) */
+/* ============================================================ */
+/* Pages d'authentification (connexion / inscription)            */
+/* ============================================================ */
 
 .auth-body {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    background-color: var(--dark);
+    background-image:
+        radial-gradient(circle at 85% 15%, rgba(59, 130, 246, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(59, 130, 246, 0.15) 0%, transparent 40%);
     padding: 30px 16px;
 }
 
 .auth-wrapper {
     width: 100%;
-    max-width: 480px;
+    max-width: 540px;
 }
 
 .auth-card {
-    background: #fff;
-    border-radius: 14px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
     padding: 38px 34px;
 }
 
 .auth-title {
     margin: 0 0 6px;
     font-size: 1.6rem;
-    color: #2c3e50;
+    font-weight: 700;
+    color: var(--text);
     text-align: center;
 }
 
 .auth-subtitle {
     margin: 0 0 24px;
-    color: #7f8c8d;
+    color: var(--text-muted);
     text-align: center;
     font-size: 0.92rem;
 }
 
 .auth-card .form-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .auth-card .form-grid.form-grid-single {
@@ -882,11 +893,11 @@ tfoot td {
     text-align: center;
     margin: 22px 0 0;
     font-size: 0.9rem;
-    color: #566573;
+    color: var(--text-muted);
 }
 
 .auth-switch a {
-    color: #3498db;
+    color: var(--accent-strong);
     font-weight: 600;
     text-decoration: none;
 }
