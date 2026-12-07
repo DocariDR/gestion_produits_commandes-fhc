@@ -115,6 +115,9 @@ require __DIR__ . '/../includes/header.php';
                                     <span><?= htmlspecialchars(mb_strtoupper(mb_substr($p['nom_produit'], 0, 2))) ?></span>
                                 </div>
                             <?php endif; ?>
+                            <?php if ($rupture): ?>
+                                <span class="product-badge">Rupture</span>
+                            <?php endif; ?>
                         </div>
                         <div class="product-body">
                             <p class="product-supplier"><?= htmlspecialchars($p['nom_fournisseur']) ?></p>

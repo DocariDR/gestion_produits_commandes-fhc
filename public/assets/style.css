@@ -1030,6 +1030,18 @@ tfoot td {
     letter-spacing: 1px;
 }
 
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background-color: var(--dark);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
 .product-body {
     flex: 1;
     padding: 16px 18px 18px;
