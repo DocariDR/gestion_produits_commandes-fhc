@@ -214,6 +214,15 @@ if (accountTrigger && accountDropdown) {
                             if (nouveauStock <= 0) {
                                 stockEl.textContent = 'Rupture de stock';
                                 stockEl.classList.add('stock-out');
+
+                                // Badge « Rupture » sur l'image, comme au chargement de la page
+                                const imageEl = currentCard.querySelector('.product-image');
+                                if (imageEl && !imageEl.querySelector('.product-badge')) {
+                                    const badge = document.createElement('span');
+                                    badge.className = 'product-badge';
+                                    badge.textContent = 'Rupture';
+                                    imageEl.appendChild(badge);
+                                }
                             } else {
                                 stockEl.textContent = nouveauStock + ' en stock';
                             }
