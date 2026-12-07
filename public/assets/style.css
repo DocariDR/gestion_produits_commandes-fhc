@@ -1147,7 +1147,7 @@ tfoot td {
 
 .modal-box-form h3 {
     margin-top: 0;
-    color: #2c3e50;
+    color: var(--text);
 }
 
 .modal-box-form .form-group {
@@ -1167,15 +1167,18 @@ tfoot td {
 }
 
 .btn-secondary {
-    background-color: #ecf0f1;
-    color: #2c3e50;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
 }
 
 .btn-secondary:hover {
-    background-color: #dfe4e6;
+    background-color: var(--surface-muted);
 }
 
-/* Page Profil */
+/* ============================================================ */
+/* Page Profil et À propos                                        */
+/* ============================================================ */
 
 .profile-info p {
     margin: 8px 0;
@@ -1183,48 +1186,54 @@ tfoot td {
 }
 
 .role-badge-dark {
-    background-color: rgba(52, 152, 219, 0.12);
-    border-color: #3498db;
-    color: #1b4f72;
+    background-color: var(--accent-soft);
+    border-color: var(--accent-soft);
+    color: var(--accent-strong);
 }
-
-/* Page A propos */
 
 .about-list {
     margin: 0;
     padding-left: 20px;
-    color: #445566;
+    color: var(--text-muted);
     line-height: 1.8;
 }
 
-/* Pagination */
+/* ============================================================ */
+/* Pagination                                                     */
+/* ============================================================ */
 
 .pagination {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     justify-content: center;
     margin-top: 30px;
 }
 
 .pagination-link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
     padding: 8px 14px;
-    border-radius: 6px;
-    background-color: #ecf0f1;
-    color: #2c3e50;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
     text-decoration: none;
-    font-size: 0.92rem;
-    font-weight: 600;
-    transition: background-color 0.3s;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .pagination-link:hover {
-    background-color: #dfe4e6;
+    border-color: var(--border-strong);
+    background-color: var(--surface-muted);
 }
 
 .pagination-link.active {
-    background-color: #3498db;
+    background-color: var(--dark);
+    border-color: var(--dark);
     color: #fff;
 }
 
