@@ -122,7 +122,7 @@ require __DIR__ . '/../includes/header.php';
                         <div class="product-body">
                             <p class="product-supplier"><?= htmlspecialchars($p['nom_fournisseur']) ?></p>
                             <h3 class="product-name"><?= htmlspecialchars($p['nom_produit']) ?></h3>
-                            <p class="product-price"><?= number_format((float)$p['prix_unitaire'], 0, ',', ' ') ?> F CFA</p>
+                            <p class="product-price"><?= number_format((float)$p['prix_unitaire'], 0, ',', ' ') ?> <span class="product-currency">F CFA</span></p>
                             <p class="product-stock <?= $rupture ? 'stock-out' : '' ?>">
                                 <?= $rupture ? 'Rupture de stock' : ((int)$p['quantite_stock'] . ' en stock') ?>
                             </p>
