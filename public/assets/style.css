@@ -565,6 +565,12 @@ input:focus, select:focus, textarea:focus {
     border: 1px solid var(--success-border);
 }
 
+.alert-info {
+    background-color: var(--accent-soft);
+    color: var(--accent-strong);
+    border: 1px solid #bfdbfe;
+}
+
 .price-preview {
     grid-column: 1 / -1;
     background-color: var(--accent-soft);

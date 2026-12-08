@@ -66,10 +66,14 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="auth-wrapper">
-    <a href="/" class="auth-back">&larr; Retour à l'accueil</a>
+    <a href="index.php" class="auth-back">&larr; Retour à l'accueil</a>
     <div class="auth-card">
         <h1 class="auth-title">Connexion</h1>
         <p class="auth-subtitle">Accédez à votre espace pour gérer vos commandes.</p>
+
+        <?php if ($raisonCommande): ?>
+            <div class="alert alert-info">Vous devez être connecté pour passer une commande. Connectez-vous ou créez un compte pour continuer.</div>
+        <?php endif; ?>
 
         <?php if ($inscriptionOk): ?>
             <div class="alert alert-success">Votre compte a été créé avec succès. Vous pouvez vous connecter.</div>
