@@ -5,12 +5,15 @@ require_once __DIR__ . '/../includes/database.php';
 $errors  = [];
 $success = false;
 
-$old = [
-    'nom_complet' => '',
-    'email'       => '',
+// Si l'utilisateur est connecté, son nom et son e-mail sont pré-remplis
+$valeursParDefaut = [
+    'nom_complet' => isLoggedIn() ? trim(($_SESSION['prenom'] ?? '') . ' ' . ($_SESSION['nom'] ?? '')) : '',
+    'email'       => isLoggedIn() ? ($_SESSION['email'] ?? '') : '',
     'objet'       => '',
     'message'     => '',
 ];
+
+$old = $valeursParDefaut;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -54,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
 
             $success = true;
-            $old = ['nom_complet' => '', 'email' => '', 'objet' => '', 'message' => ''];
+            $old = $valeursParDefaut;
         }
     }else {
         $errors['csrf'] = 'Jeton de sécurité invalide, merci de réessayer.';
