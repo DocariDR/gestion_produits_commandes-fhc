@@ -65,6 +65,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="auth-wrapper">
+    <a href="/" class="auth-back">&larr; Retour à l'accueil</a>
     <div class="auth-card">
         <h1 class="auth-title">Connexion</h1>
         <p class="auth-subtitle">Accédez à votre espace pour gérer vos commandes.</p>

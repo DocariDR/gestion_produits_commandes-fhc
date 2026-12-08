@@ -843,6 +843,21 @@ tfoot td {
     max-width: 540px;
 }
 
+/* Lien discret de retour à l'accueil, au-dessus de la carte */
+.auth-back {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--dark-muted);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.auth-back:hover {
+    color: var(--dark-text);
+    text-decoration: underline;
+}
+
 .auth-card {
     background: var(--surface);
     border-radius: var(--radius-lg);

@@ -117,6 +117,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
 <div class="auth-wrapper">
+    <a href="/" class="auth-back">&larr; Retour à l'accueil</a>
     <div class="auth-card">
         <h1 class="auth-title">Créer un compte</h1>
         <p class="auth-subtitle">Inscrivez-vous pour passer et suivre vos commandes.</p>
