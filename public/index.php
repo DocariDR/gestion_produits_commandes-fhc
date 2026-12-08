@@ -138,7 +138,7 @@ require __DIR__ . '/../includes/header.php';
                                     Commander
                                 </button>
                             <?php else: ?>
-                                <a href="connexion.php" class="btn-commander btn-commander-link">Commander</a>
+                                <a href="connexion.php?raison=commande" class="btn-commander btn-commander-link">Commander</a>
                             <?php endif; ?>
                         </div>
                     </article>

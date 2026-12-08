@@ -11,6 +11,7 @@ if (isLoggedIn()) {
 $errors = [];
 $old = ['email' => ''];
 $inscriptionOk = isset($_GET['inscription']);
+$raisonCommande = ($_GET['raison'] ?? '') === 'commande';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
