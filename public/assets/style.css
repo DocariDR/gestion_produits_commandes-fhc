@@ -1237,9 +1237,105 @@ tfoot td {
     color: #fff;
 }
 
+/* ============================================================ */
+/* Pied de page                                                   */
+/* ============================================================ */
+
+.site-footer {
+    background-color: var(--dark);
+    color: var(--dark-muted);
+    padding: 48px 2rem 24px;
+    margin-top: 40px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 32px;
+}
+
+.footer-brand .site-title a {
+    margin-bottom: 12px;
+}
+
+.footer-tagline {
+    margin: 0;
+    max-width: 340px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.footer-heading {
+    margin: 0 0 12px;
+    color: var(--dark-text);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-links a {
+    color: var(--dark-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.15s ease;
+}
+
+.footer-links a:hover {
+    color: var(--dark-text);
+}
+
+.footer-bottom {
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.82rem;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+/* ============================================================ */
+/* Petits écrans                                                  */
+/* ============================================================ */
+
 @media (max-width: 640px) {
+    main {
+        padding: 20px 16px;
+    }
+
+    header {
+        padding: 12px 1rem;
+    }
+
     .catalogue-grid {
         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
+
+    .product-body {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 20px 18px;
+    }
+
+    /* Les tableaux défilent horizontalement au lieu de déborder */
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
     }
 
     .hamburger {
@@ -1259,10 +1355,10 @@ tfoot td {
         display: flex;
     }
 
-    nav {
+    .nav-wrapper nav {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
+        align-items: stretch;
+        gap: 4px;
     }
 
     .account-menu {
@@ -1274,5 +1370,25 @@ tfoot td {
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+
+    .product-card:hover {
+        transform: none;
     }
 }
